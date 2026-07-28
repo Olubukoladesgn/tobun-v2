@@ -10,7 +10,7 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import { IconPhoneCall } from "@tabler/icons-react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { PAGES } from "@/utils/enums";
 import { MakeEnquiryModal } from "@/components/modals/make-enquiry";
@@ -22,11 +22,23 @@ export function Header() {
     { label: "Services", to: PAGES.HOME, hash: PAGES.SERVICES },
     { label: "Gallery", to: PAGES.GALLERY },
     // { label: "Blog", to: PAGES.HOME, hash: PAGES.BLOG },
-    { label: "Blog", to: PAGES.BLOG },
+    { label: "Blog", to: "/blog" },
     { label: "FAQs", to: PAGES.HOME, hash: PAGES.FAQS },
   ];
   const [opened, setOpened] = useState(false);
   const [enquiryOpened, setEnquiryOpened] = useState(false);
+  const location = useLocation();
+
+  // Anchor-only items (Services, FAQs) share the "/" path with Home, so
+  // only items that represent a real distinct route get an active state.
+  const isActive = (item: (typeof navItems)[number]) => {
+    if (item.hash) return false;
+    if (item.to === PAGES.HOME) return location.pathname === PAGES.HOME;
+    return (
+      location.pathname === item.to ||
+      location.pathname.startsWith(`${item.to}/`)
+    );
+  };
 
   const toggle = (value?: boolean) => {
     setOpened((prev) => (typeof value === "boolean" ? value : !prev));
@@ -37,11 +49,13 @@ export function Header() {
       <Container size="full" py="md" maw={MAX_WIDTH}>
         <Group justify="space-between">
           <Text
+            component={Link}
+            to={PAGES.HOME}
             className="font-playball"
             fz={24}
             fw={400}
             c="white"
-            style={{ letterSpacing: "1.44px" }}
+            style={{ letterSpacing: "1.44px", textDecoration: "none" }}
           >
             OlubukolaArt
           </Text>
@@ -49,21 +63,30 @@ export function Header() {
           {/* Desktop nav */}
           <Group gap="xl" visibleFrom="lg">
             <Group gap="lg" visibleFrom="lg">
-              {navItems.map((item) => (
-                <Text
-                  key={item.label}
-                  component={Link}
-                  to={item.to}
-                  {...(item.hash ? { hash: item.hash } : {})}
-                  className="font-segoe cursor-pointer hover:text-purple-300 transition-colors"
-                  fz={16}
-                  fw={400}
-                  c="white"
-                  style={{ letterSpacing: "1.20px" }}
-                >
-                  {item.label}
-                </Text>
-              ))}
+              {navItems.map((item) => {
+                const active = isActive(item);
+                return (
+                  <Text
+                    key={item.label}
+                    component={Link}
+                    to={item.to}
+                    {...(item.hash ? { hash: item.hash } : {})}
+                    className="font-segoe cursor-pointer hover:text-purple-300 transition-colors"
+                    fz={16}
+                    fw={active ? 700 : 400}
+                    c={active ? "purple.3" : "white"}
+                    style={{
+                      letterSpacing: "1.20px",
+                      borderBottom: active
+                        ? "2px solid var(--mantine-color-purple-3)"
+                        : "2px solid transparent",
+                      paddingBottom: 4,
+                    }}
+                  >
+                    {item.label}
+                  </Text>
+                );
+              })}
             </Group>
 
             <Button
@@ -118,20 +141,36 @@ export function Header() {
                 }}
               >
                 <Stack py={10}>
-                  {navItems.map((item) => (
-                    <UnstyledButton
-                      key={item.label}
-                      component={Link}
-                      to={item.to}
-                      {...(item.hash ? { hash: item.hash } : {})}
-                      onClick={() => toggle(false)}
-                      className="px-4 py-3 text-left hover:bg-black/5 transition-colors w-full"
-                    >
-                      <Text className="font-segoe" fz={16} c="black">
-                        {item.label}
-                      </Text>
-                    </UnstyledButton>
-                  ))}
+                  {navItems.map((item) => {
+                    const active = isActive(item);
+                    return (
+                      <UnstyledButton
+                        key={item.label}
+                        component={Link}
+                        to={item.to}
+                        {...(item.hash ? { hash: item.hash } : {})}
+                        onClick={() => toggle(false)}
+                        className="px-4 py-3 text-left hover:bg-black/5 transition-colors w-full"
+                        style={{
+                          backgroundColor: active
+                            ? "rgba(105, 39, 146, 0.08)"
+                            : "transparent",
+                          borderLeft: active
+                            ? "3px solid var(--mantine-color-purple-5)"
+                            : "3px solid transparent",
+                        }}
+                      >
+                        <Text
+                          className="font-segoe"
+                          fz={16}
+                          c="black"
+                          fw={active ? 700 : 400}
+                        >
+                          {item.label}
+                        </Text>
+                      </UnstyledButton>
+                    );
+                  })}
 
                   <Button
                     onClick={() => {

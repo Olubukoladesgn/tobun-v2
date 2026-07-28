@@ -6,14 +6,17 @@ import { SectionTitle } from "@/components/section-title";
 import { SectionTabs } from "@/components/shared/section-tabs";
 import { BlogPostCard } from "@/components/blog/post-card";
 import { MAX_WIDTH } from "@/utils/constants";
-import { usePostsInfinite, usePostsByYearInfinite } from "@/builders/blog/hooks";
+import { usePostsInfinite, usePostsByRangeInfinite } from "@/builders/blog/hooks";
 import { optimizeImageUrl } from "@/utils/sanity";
 import type { AllPostsQueryResult } from "@/builders/sanity.types";
 import type { BlogPostProps } from "@/types";
 
 const POSTS_PER_PAGE = 9;
-// Year tabs go back this far; adjust if the blog needs older archives.
+// Individual year tabs go back this far...
 const EARLIEST_YEAR = 2023;
+// ...and everything older, down to this year, is grouped into one catch-all tab.
+const OLDEST_ARCHIVE_YEAR = 2010;
+const OLDER_TAB_VALUE = "older";
 
 const transformPostApi = (post: AllPostsQueryResult[0]): BlogPostProps => ({
   id: post._id,
@@ -25,7 +28,7 @@ const transformPostApi = (post: AllPostsQueryResult[0]): BlogPostProps => ({
   image:
     optimizeImageUrl(post.main_image?.url, { width: 700 }) ??
     `https://picsum.photos/549/622?random=${post._id}`,
-  date: post._createdAt,
+  date: post.publishedAt,
   readTime: post.readingTime,
 });
 
@@ -46,19 +49,35 @@ function BlogIndex() {
     () => [
       { value: "all", label: "All" },
       ...years.map((y) => ({ value: String(y), label: String(y) })),
+      {
+        value: OLDER_TAB_VALUE,
+        label: `${EARLIEST_YEAR - 1}-${OLDEST_ARCHIVE_YEAR}`,
+      },
     ],
     [years]
   );
 
   const [activeTab, setActiveTab] = useState("all");
   const isAllTab = activeTab === "all";
-  const activeYear = isAllTab ? NaN : Number(activeTab);
+  const isOlderTab = activeTab === OLDER_TAB_VALUE;
+
+  // Resolve the active tab to a [startYear, endYearExclusive) range: a
+  // single year for year tabs, or the full historical span for "older".
+  const [rangeStart, rangeEnd] = isOlderTab
+    ? [OLDEST_ARCHIVE_YEAR, EARLIEST_YEAR]
+    : !isAllTab
+      ? [Number(activeTab), Number(activeTab) + 1]
+      : [NaN, NaN];
 
   // Both hooks are always called (rules of hooks); whichever tab is inactive
   // is simply disabled internally, so only one ever actually fetches.
   const allInfinite = usePostsInfinite(POSTS_PER_PAGE);
-  const yearInfinite = usePostsByYearInfinite(activeYear, POSTS_PER_PAGE);
-  const infiniteQuery = isAllTab ? allInfinite : yearInfinite;
+  const rangeInfinite = usePostsByRangeInfinite(
+    rangeStart,
+    rangeEnd,
+    POSTS_PER_PAGE
+  );
+  const infiniteQuery = isAllTab ? allInfinite : rangeInfinite;
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     infiniteQuery;
@@ -92,6 +111,12 @@ function BlogIndex() {
     return () => observer.disconnect();
   }, [loadMore]);
 
+  const emptyMessage = isAllTab
+    ? "No posts yet — check back soon."
+    : isOlderTab
+      ? `No posts published in ${EARLIEST_YEAR - 1}-${OLDEST_ARCHIVE_YEAR} yet.`
+      : `No posts published in ${activeTab} yet.`;
+
   return (
     <Stack gap={0} flex={1}>
       <Image src='/svgs/blog-hero.svg' alt='Blog Hero' loading='eager' />
@@ -119,9 +144,7 @@ function BlogIndex() {
           <Tabs.Panel value={activeTab} pt='xl' className='w-full'>
             {posts.length === 0 && !isLoading ? (
               <Text c='dimmed' ta='center' py={60}>
-                {isAllTab
-                  ? "No posts yet — check back soon."
-                  : `No posts published in ${activeTab} yet.`}
+                {emptyMessage}
               </Text>
             ) : (
               <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing='lg'>

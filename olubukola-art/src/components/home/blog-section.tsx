@@ -25,7 +25,7 @@ export function BlogSection() {
     image:
       optimizeImageUrl(p.main_image?.url, { width: 700 }) ??
       `https://picsum.photos/549/622?random=${p._id}`,
-    date: p._createdAt,
+    date: p.publishedAt,
     readTime: p.readingTime ?? 1,
   }));
 

@@ -51,14 +51,20 @@ export const blogApi = {
     }
   },
 
-  async getPostsByYearPaginated(
-    year: number,
+  /**
+   * Fetches posts published in [startYear, endYearExclusive) — e.g.
+   * (2024, 2025) for just 2024, or (2010, 2023) for a "2022 and earlier"
+   * catch-all bucket spanning several years at once.
+   */
+  async getPostsByYearRangePaginated(
+    startYear: number,
+    endYearExclusive: number,
     limit: number = 9,
     offset: number = 0
   ): Promise<AllPostsQueryResult> {
     try {
-      const yearStart = `${year}-01-01T00:00:00.000Z`;
-      const yearEnd = `${year + 1}-01-01T00:00:00.000Z`;
+      const yearStart = `${startYear}-01-01T00:00:00.000Z`;
+      const yearEnd = `${endYearExclusive}-01-01T00:00:00.000Z`;
       const posts = await sanityClient.fetch(postsByYearPaginatedQuery, {
         yearStart,
         yearEnd,
@@ -67,7 +73,7 @@ export const blogApi = {
       });
       return posts;
     } catch (error) {
-      console.error("Error fetching posts by year:", error);
+      console.error("Error fetching posts by year range:", error);
       throw new Error("Failed to fetch blog posts");
     }
   },

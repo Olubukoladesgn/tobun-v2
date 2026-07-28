@@ -75,7 +75,7 @@ export function Footer() {
                   </Text>
                   <Text
                     component={Link}
-                    to={PAGES.BLOG}
+                    to="/blog"
                     // hash={PAGES.BLOG}
                     fz={14}
                     c="dimmed"

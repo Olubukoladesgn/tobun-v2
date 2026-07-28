@@ -1,0 +1,195 @@
+import { ActionIcon, Box, Card, Image, Stack, Text, Title } from "@mantine/core";
+import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
+import clsx from "clsx";
+import type { ReactNode } from "react";
+import { formatDimensions, formatPrice } from "@/utils/formatters";
+import type { ArtworkCardProps } from "@/types";
+
+export const isAvailable = (gallery: ArtworkCardProps) =>
+  gallery.availability === "available";
+
+interface LikeButtonProps {
+  liked: boolean;
+  onToggle: () => void;
+}
+
+const LikeButton = ({ liked, onToggle }: LikeButtonProps) => (
+  <ActionIcon
+    variant='transparent'
+    color={liked ? "red" : "white"}
+    radius='xl'
+    size='lg'
+    style={{ position: "absolute", top: 10, right: 10 }}
+    aria-label={liked ? "Unlike artwork" : "Like artwork"}
+    onClick={(e) => {
+      e.preventDefault();
+      onToggle();
+    }}
+  >
+    {liked ? <IconHeartFilled size={18} /> : <IconHeart size={18} />}
+  </ActionIcon>
+);
+
+interface ImageFrameProps {
+  photoSwipeSrc?: string | null;
+  children: ReactNode;
+}
+
+// Wraps the card image in a PhotoSwipe-compatible <a> when a lightbox
+// source is provided (used on the dedicated /gallery page); otherwise
+// renders the image plain (used in the homepage teaser section).
+const ImageFrame = ({ photoSwipeSrc, children }: ImageFrameProps) =>
+  photoSwipeSrc ? (
+    <a
+      href={photoSwipeSrc}
+      data-pswp-src={photoSwipeSrc}
+      data-pswp-width='600'
+      data-pswp-height='800'
+      target='_blank'
+      rel='noopener'
+      style={{ cursor: "zoom-in", display: "block", height: "100%" }}
+    >
+      {children}
+    </a>
+  ) : (
+    <>{children}</>
+  );
+
+export interface GalleryCardProps {
+  gallery: ArtworkCardProps;
+  index: number;
+  skeleton: boolean;
+  /** Wraps the image in a PhotoSwipe lightbox link when provided. */
+  photoSwipeSrc?: string | null;
+  /** Current liked state; omit (along with onToggleLike) to hide the heart button. */
+  liked?: boolean;
+  onToggleLike?: () => void;
+}
+
+export const GalleryCard = ({
+  gallery,
+  index,
+  skeleton,
+  photoSwipeSrc,
+  liked,
+  onToggleLike,
+}: GalleryCardProps) => (
+  <Card
+    shadow='none'
+    padding='lg'
+    radius='sm'
+    withBorder
+    data-aos='fade-up'
+    data-aos-delay={Math.min(index * 70, 420)}
+  >
+    <Card.Section inheritPadding pt='lg'>
+      <Box
+        style={{
+          height: 400,
+          backgroundColor: "#f0f0f0",
+          position: "relative",
+        }}
+      >
+        <ImageFrame photoSwipeSrc={photoSwipeSrc}>
+          <Image
+            src={gallery.image}
+            h={400}
+            w='100%'
+            maw={520}
+            mx='auto'
+            alt={gallery.title}
+            fit='cover'
+            radius='sm'
+            loading='lazy'
+            className={clsx({ skeleton })}
+          />
+        </ImageFrame>
+        <Text
+          className={clsx("font-playball", { skeleton })}
+          fz={18}
+          c='rgba(255, 255, 255, 0.67)'
+          style={{
+            position: "absolute",
+            bottom: 10,
+            left: 10,
+            letterSpacing: "1.20px",
+          }}
+        >
+          {gallery.artist}
+        </Text>
+        {onToggleLike && (
+          <LikeButton liked={Boolean(liked)} onToggle={onToggleLike} />
+        )}
+      </Box>
+    </Card.Section>
+
+    <Stack gap='xs' mt='md'>
+      <Title
+        order={4}
+        className={clsx("font-playfair", { skeleton })}
+        fz={24}
+        fw={600}
+      >
+        {gallery.title}
+      </Title>
+      <Text fz={15} c='gray.6' className={clsx({ skeleton })}>
+        {gallery.description}
+      </Text>
+      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
+        Size: {formatDimensions(gallery.size.height, gallery.size.width)}
+      </Text>
+      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
+        Date: {gallery.date}
+      </Text>
+      <Text fz={16} c='red.7' fw={700} className={clsx({ skeleton })}>
+        Prize: {formatPrice(gallery.price.currency, gallery.price.amount)}
+      </Text>
+    </Stack>
+  </Card>
+);
+
+export const SimpleGalleryCard = ({
+  gallery,
+  index,
+  skeleton,
+  photoSwipeSrc,
+  liked,
+  onToggleLike,
+}: GalleryCardProps) => (
+  <Card
+    shadow='none'
+    padding='lg'
+    radius='sm'
+    withBorder
+    data-aos='fade-up'
+    data-aos-delay={Math.min(index * 70, 420)}
+  >
+    <Card.Section inheritPadding py='lg' h={450}>
+      <Box
+        style={{
+          height: "100%",
+          backgroundColor: "#f0f0f0",
+          position: "relative",
+        }}
+        className={clsx({ skeleton })}
+      >
+        <ImageFrame photoSwipeSrc={photoSwipeSrc}>
+          <Image
+            src={gallery.image}
+            w='100%'
+            h='100%'
+            maw={520}
+            mx='auto'
+            alt={gallery.title}
+            fit='cover'
+            radius='sm'
+            loading='lazy'
+          />
+        </ImageFrame>
+        {onToggleLike && (
+          <LikeButton liked={Boolean(liked)} onToggle={onToggleLike} />
+        )}
+      </Box>
+    </Card.Section>
+  </Card>
+);

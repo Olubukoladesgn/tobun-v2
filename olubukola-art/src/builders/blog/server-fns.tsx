@@ -23,16 +23,27 @@ export const getPostsPaginated = createServerFn({ method: "GET" })
     return await blogApi.getPostsPaginated(limit, offset);
   });
 
-export const getPostsByYearPaginated = createServerFn({ method: "GET" })
+export const getPostsByYearRangePaginated = createServerFn({ method: "GET" })
   .inputValidator(
-    (params: { year: number; limit?: number; offset?: number }) => ({
-      year: params.year,
+    (params: {
+      startYear: number;
+      endYearExclusive: number;
+      limit?: number;
+      offset?: number;
+    }) => ({
+      startYear: params.startYear,
+      endYearExclusive: params.endYearExclusive,
       limit: params.limit || 9,
       offset: params.offset || 0,
     })
   )
-  .handler(async ({ data: { year, limit, offset } }) => {
-    return await blogApi.getPostsByYearPaginated(year, limit, offset);
+  .handler(async ({ data: { startYear, endYearExclusive, limit, offset } }) => {
+    return await blogApi.getPostsByYearRangePaginated(
+      startYear,
+      endYearExclusive,
+      limit,
+      offset
+    );
   });
 
 export const getRecentPosts = createServerFn({ method: "GET" })

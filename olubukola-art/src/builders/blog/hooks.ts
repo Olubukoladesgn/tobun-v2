@@ -10,7 +10,7 @@ import {
   getAllCategories,
   getCategoryBySlug,
   getPostsPaginated,
-  getPostsByYearPaginated,
+  getPostsByYearRangePaginated,
 } from "./server-fns";
 import { blogPosts, authors, postCategories } from "./placeholder";
 import type { AllPostsQueryResult } from "../sanity.types";
@@ -37,7 +37,7 @@ export const useRecentPosts = (limit: number = 6) => {
   const recentPosts = blogPosts
     .sort(
       (a, b) =>
-        new Date(b._createdAt).getTime() - new Date(a._createdAt).getTime()
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     )
     .slice(0, limit);
   return useQuery({
@@ -74,13 +74,19 @@ export const usePostsInfinite = (limit: number = 9) => {
   });
 };
 
-// Infinite-scroll pagination for the /blog page (year tabs)
-export const usePostsByYearInfinite = (year: number, limit: number = 9) => {
+// Infinite-scroll pagination for the /blog page (year tabs). Covers a
+// single year when startYear/endYearExclusive are one apart (e.g. 2024,
+// 2025), or a multi-year "older posts" bucket otherwise (e.g. 2010, 2023).
+export const usePostsByRangeInfinite = (
+  startYear: number,
+  endYearExclusive: number,
+  limit: number = 9
+) => {
   return useInfiniteQuery({
-    queryKey: ["posts", "year", year, "infinite"],
+    queryKey: ["posts", "range", startYear, endYearExclusive, "infinite"],
     queryFn: async ({ pageParam }: { pageParam: number }) => {
-      const data = await getPostsByYearPaginated({
-        data: { year, limit, offset: pageParam },
+      const data = await getPostsByYearRangePaginated({
+        data: { startYear, endYearExclusive, limit, offset: pageParam },
       });
       return {
         data,
@@ -91,7 +97,7 @@ export const usePostsByYearInfinite = (year: number, limit: number = 9) => {
     initialPageParam: 0,
     getNextPageParam: (lastPage: InfinitePostsResponse) =>
       lastPage.hasMore ? lastPage.nextOffset : undefined,
-    enabled: Number.isFinite(year),
+    enabled: Number.isFinite(startYear) && Number.isFinite(endYearExclusive),
   });
 };
 

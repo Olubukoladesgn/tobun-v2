@@ -1,18 +1,13 @@
 import {
-  Box,
   Button,
   Card,
   Container,
-  Image,
   SimpleGrid,
   Stack,
   Tabs,
-  Text,
-  Title,
 } from "@mantine/core";
 import { SectionTitle } from "@/components/section-title";
 import { SectionTabs } from "@/components/shared/section-tabs";
-import { formatDimensions, formatPrice } from "@/utils/formatters";
 import { MAX_WIDTH } from "@/utils/constants";
 import { PAGES } from "@/utils/enums";
 import { useEffect, useState } from "react";
@@ -20,6 +15,7 @@ import { useAlbums, useFeaturedGalleries } from "@/builders/gallery/hooks";
 import { BookingServiceModal } from "../modals/booking-service";
 import { MakeEnquiryModal } from "../modals/make-enquiry";
 import { FeaturedGalleriesQueryResult } from "@/builders/sanity.types";
+import { GalleryCard, SimpleGalleryCard, isAvailable } from "@/components/gallery-card";
 
 import type { ArtworkCardProps } from "@/types";
 import clsx from "clsx";
@@ -53,10 +49,6 @@ const transformGalleryApi = (
     },
     availability: gallery.availability,
   };
-};
-
-const isAvailable = (gallery: ArtworkCardProps) => {
-  return gallery.availability === "available";
 };
 
 export function GallerySection() {
@@ -190,118 +182,6 @@ export function GallerySection() {
     </Container>
   );
 }
-
-interface GalleryCardProps {
-  gallery: ArtworkCardProps;
-  index: number;
-  skeleton: boolean;
-}
-
-const GalleryCard = ({ gallery, index, skeleton }: GalleryCardProps) => (
-  <Card
-    key={gallery.id}
-    shadow='none'
-    padding='lg'
-    radius='sm'
-    withBorder
-    data-aos='fade-up'
-    data-aos-delay={Math.min(index * 70, 420)}
-  >
-    <Card.Section inheritPadding pt='lg'>
-      <Box
-        style={{
-          height: 400,
-          backgroundColor: "#f0f0f0",
-          position: "relative",
-        }}
-      >
-        <Image
-          src={gallery.image}
-          h={400}
-          w='100%'
-          maw={520}
-          mx='auto'
-          alt={gallery.title}
-          fit='cover'
-          radius='sm'
-          loading='lazy'
-          className={clsx({ skeleton })}
-        />
-        <Text
-          className={clsx("font-playball", { skeleton })}
-          fz={18}
-          c='rgba(255, 255, 255, 0.67)'
-          style={{
-            position: "absolute",
-            bottom: 10,
-            left: 10,
-            letterSpacing: "1.20px",
-          }}
-        >
-          {gallery.artist}
-        </Text>
-      </Box>
-    </Card.Section>
-
-    <Stack gap='xs' mt='md'>
-      <Title
-        order={4}
-        className={clsx("font-playfair", { skeleton })}
-        fz={24}
-        fw={600}
-      >
-        {gallery.title}
-      </Title>
-      <Text fz={15} c='gray.6' className={clsx({ skeleton })}>
-        {gallery.description}
-      </Text>
-      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
-        Size: {formatDimensions(gallery.size.height, gallery.size.width)}
-      </Text>
-      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
-        Date: {gallery.date}
-      </Text>
-      <Text fz={16} c='red.7' fw={700} className={clsx({ skeleton })}>
-        Prize: {formatPrice(gallery.price.currency, gallery.price.amount)}
-      </Text>
-    </Stack>
-  </Card>
-);
-
-const SimpleGalleryCard = ({ gallery, index, skeleton }: GalleryCardProps) => (
-  <Card
-    key={gallery.id}
-    shadow='none'
-    padding='lg'
-    radius='sm'
-    withBorder
-    data-aos='fade-up'
-    data-aos-delay={Math.min(index * 70, 420)}
-  >
-    <Card.Section inheritPadding py='lg' h={450}>
-      <Box
-        style={{
-          height: "100%",
-          backgroundColor: "#f0f0f0",
-          position: "relative",
-        }}
-        className={clsx({ skeleton })}
-      >
-        <Image
-          src={gallery.image}
-          w='100%'
-          h='100%'
-          maw={520}
-          mx='auto'
-          alt={gallery.title}
-          fit='cover'
-          radius='sm'
-          loading='lazy'
-        />
-      </Box>
-    </Card.Section>
-  </Card>
-);
 
 interface ActionCardProps {
   onEnquiryClick: () => void;

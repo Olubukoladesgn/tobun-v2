@@ -72,7 +72,7 @@ function BlogPostRoute() {
       .filter((p) => p.slug !== currentSlug)
       .sort(
         (a, b) =>
-          new Date(b._createdAt).getTime() - new Date(a._createdAt).getTime(),
+          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
       );
 
     const sameCategory = currentCategoryId
@@ -96,7 +96,7 @@ function BlogPostRoute() {
       image:
         optimizeImageUrl(p.main_image?.url, { width: 700 }) ??
         `https://picsum.photos/549/622?random=${i + 200}`,
-      date: p._createdAt,
+      date: p.publishedAt,
       readTime: (p as any).readingTime ?? 1,
     }));
   })();
@@ -112,7 +112,7 @@ function BlogPostRoute() {
         readingTime: data.readingTime,
         mainImage: data.main_image?.url,
         body: data.body,
-        publishedAt: data._createdAt,
+        publishedAt: data.publishedAt,
         category: data.categories?.[0]?.title,
         tags: data.categories
           ?.map((c: { title: string | "" }) => c.title)

@@ -1,7 +1,7 @@
 import { defineQuery } from "groq";
 
 export const allPostsQuery =
-  defineQuery(`*[_type == "post"] | order(_createdAt desc) {
+  defineQuery(`*[_type == "post"] | order(coalesce(published_at, _createdAt) desc) {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -14,6 +14,7 @@ export const allPostsQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   _updatedAt,
   author->{
     _id,
@@ -40,7 +41,7 @@ export const allPostsQuery =
 }`);
 
 export const postsPaginatedQuery =
-  defineQuery(`*[_type == "post"] | order(_createdAt desc) [$offset...$offset + $limit] {
+  defineQuery(`*[_type == "post"] | order(coalesce(published_at, _createdAt) desc) [$offset...$offset + $limit] {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -53,6 +54,7 @@ export const postsPaginatedQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   _updatedAt,
   author->{
     _id,
@@ -79,7 +81,7 @@ export const postsPaginatedQuery =
 }`);
 
 export const postsByYearPaginatedQuery =
-  defineQuery(`*[_type == "post" && _createdAt >= $yearStart && _createdAt < $yearEnd] | order(_createdAt desc) [$offset...$offset + $limit] {
+  defineQuery(`*[_type == "post" && coalesce(published_at, _createdAt) >= $yearStart && coalesce(published_at, _createdAt) < $yearEnd] | order(coalesce(published_at, _createdAt) desc) [$offset...$offset + $limit] {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -92,6 +94,7 @@ export const postsByYearPaginatedQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   _updatedAt,
   author->{
     _id,
@@ -132,6 +135,7 @@ export const postBySlugQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   _updatedAt,
   author->{
     _id,
@@ -200,7 +204,7 @@ export const authorBySlugQuery =
   }`);
 
 export const recentPostsQuery =
-  defineQuery(`*[_type == "post"] | order(_createdAt desc) [0...$limit] {
+  defineQuery(`*[_type == "post"] | order(coalesce(published_at, _createdAt) desc) [0...$limit] {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -213,6 +217,7 @@ export const recentPostsQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   author->{
     _id,
     "name": coalesce(name, ""),
@@ -237,7 +242,7 @@ export const recentPostsQuery =
 }`);
 
 export const postsByCategoryQuery =
-  defineQuery(`*[_type == "post" && $categoryId in categories[]._ref] | order(_createdAt desc) {
+  defineQuery(`*[_type == "post" && $categoryId in categories[]._ref] | order(coalesce(published_at, _createdAt) desc) {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -250,6 +255,7 @@ export const postsByCategoryQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   author->{
     _id,
     "name": coalesce(name, ""),
@@ -274,7 +280,7 @@ export const postsByCategoryQuery =
 }`);
 
 export const postsByAuthorQuery =
-  defineQuery(`*[_type == "post" && author._ref == $authorId] | order(_createdAt desc) {
+  defineQuery(`*[_type == "post" && author._ref == $authorId] | order(coalesce(published_at, _createdAt) desc) {
   _id,
   _type,
   "title": coalesce(title, ""),
@@ -287,6 +293,7 @@ export const postsByAuthorQuery =
     round(length(pt::text(coalesce(body, []))) / 5 / 180)
   ),
   _createdAt,
+  "publishedAt": coalesce(published_at, _createdAt),
   author->{
     _id,
     "name": coalesce(name, ""),

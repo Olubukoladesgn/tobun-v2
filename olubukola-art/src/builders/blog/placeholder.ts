@@ -13,10 +13,13 @@ export const generateBlogPosts = (count: number = 12): AllPostsQueryResult => {
     const wordCount = Math.round(numberOfCharacters / 5);
     const readingTime = Math.max(1, Math.round(wordCount / 180));
 
+    const createdAt = faker.date.recent({ days: 365 }).toISOString();
+
     return {
     _id: `post-${i + 1}`,
     _type: "post",
-    _createdAt: faker.date.recent({ days: 365 }).toISOString(),
+    _createdAt: createdAt,
+    publishedAt: createdAt,
     _updatedAt: faker.date.recent({ days: 30 }).toISOString(),
     title: faker.lorem.words({ min: 1, max: 1 }),
     slug: faker.helpers.slugify(faker.lorem.words({ min: 2, max: 5 })),

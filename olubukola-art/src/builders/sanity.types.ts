@@ -494,6 +494,7 @@ export type AllPostsQueryResult = Array<{
   wordCount: number;
   readingTime: number | 1;
   _createdAt: string;
+  publishedAt: string;
   _updatedAt: string;
   author: {
     _id: string;
@@ -551,6 +552,7 @@ export type PostBySlugQueryResult = {
   wordCount: number;
   readingTime: number | 1;
   _createdAt: string;
+  publishedAt: string;
   _updatedAt: string;
   author: {
     _id: string;
@@ -695,6 +697,7 @@ export type RecentPostsQueryResult = Array<{
   wordCount: number;
   readingTime: number | 1;
   _createdAt: string;
+  publishedAt: string;
   author: {
     _id: string;
     name: string | "";
@@ -730,6 +733,7 @@ export type PostsByCategoryQueryResult = Array<{
   wordCount: number;
   readingTime: number | 1;
   _createdAt: string;
+  publishedAt: string;
   author: {
     _id: string;
     name: string | "";
@@ -765,6 +769,7 @@ export type PostsByAuthorQueryResult = Array<{
   wordCount: number;
   readingTime: number | 1;
   _createdAt: string;
+  publishedAt: string;
   author: {
     _id: string;
     name: string | "";

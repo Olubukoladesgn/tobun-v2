@@ -81,8 +81,16 @@ export const galleryBySlugQuery =
   "availability": coalesce(availability, ""),
   "featured": coalesce(featured, false),
   created_at,
-  "size": coalesce(size, ""),
-  "price": coalesce(price, 0),
+  size {
+  "height": coalesce(heightCm, 0),
+  "width": coalesce(widthCm, 0),
+  "dept": coalesce(depthCm, 0),
+  "notes": coalesce(notes, "")
+  },
+  price {
+  "currency": coalesce(currency, "NGN"),
+  "amount": coalesce(amount, 0)
+  },
   album->{
     _id,
     "title": coalesce(title, ""),
@@ -104,8 +112,16 @@ export const galleriesByAlbumQuery =
   "availability": coalesce(availability, ""),
   "featured": coalesce(featured, false),
   created_at,
-  "size": coalesce(size, ""),
-  "price": coalesce(price, 0),
+  size {
+  "height": coalesce(heightCm, 0),
+  "width": coalesce(widthCm, 0),
+  "dept": coalesce(depthCm, 0),
+  "notes": coalesce(notes, "")
+  },
+  price {
+  "currency": coalesce(currency, "NGN"),
+  "amount": coalesce(amount, 0)
+  },
   album->{
     _id,
     "title": coalesce(title, ""),
@@ -145,8 +161,16 @@ export const availableGalleriesQuery =
   "availability": coalesce(availability, ""),
   "featured": coalesce(featured, false),
   created_at,
-  "size": coalesce(size, ""),
-  "price": coalesce(price, 0),
+  size {
+  "height": coalesce(heightCm, 0),
+  "width": coalesce(widthCm, 0),
+  "dept": coalesce(depthCm, 0),
+  "notes": coalesce(notes, "")
+  },
+  price {
+  "currency": coalesce(currency, "NGN"),
+  "amount": coalesce(amount, 0)
+  },
   album->{
     _id,
     "title": coalesce(title, ""),
@@ -169,8 +193,16 @@ export const galleriesByAlbumPaginatedQuery =
   "availability": coalesce(availability, ""),
   "featured": coalesce(featured, false),
   created_at,
-  "size": coalesce(size, ""),
-  "price": coalesce(price, 0),
+  size {
+  "height": coalesce(heightCm, 0),
+  "width": coalesce(widthCm, 0),
+  "dept": coalesce(depthCm, 0),
+  "notes": coalesce(notes, "")
+  },
+  price {
+  "currency": coalesce(currency, "NGN"),
+  "amount": coalesce(amount, 0)
+  },
   album->{
     _id,
     "title": coalesce(title, ""),
@@ -193,8 +225,16 @@ export const galleriesPaginatedQuery =
   "availability": coalesce(availability, ""),
   "featured": coalesce(featured, false),
   created_at,
-  "size": coalesce(size, ""),
-  "price": coalesce(price, 0),
+  size {
+  "height": coalesce(heightCm, 0),
+  "width": coalesce(widthCm, 0),
+  "dept": coalesce(depthCm, 0),
+  "notes": coalesce(notes, "")
+  },
+  price {
+  "currency": coalesce(currency, "NGN"),
+  "amount": coalesce(amount, 0)
+  },
   album->{
     _id,
     "title": coalesce(title, ""),

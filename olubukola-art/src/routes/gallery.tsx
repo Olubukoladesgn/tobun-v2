@@ -1,16 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ActionIcon,
-  Box,
-  Card,
-  Container,
-  Image,
-  Stack,
-  Tabs,
-} from "@mantine/core";
+import { Box, Container, Image, SimpleGrid, Stack, Tabs, Text } from "@mantine/core";
 import { SectionTabs } from "@/components/shared/section-tabs";
 import { MAX_WIDTH } from "@/utils/constants";
-import { IconHeart } from "@tabler/icons-react";
 import { SectionTitle } from "@/components/section-title";
 import {
   useGalleries,
@@ -28,6 +19,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import PhotoSwipeLightbox from "photoswipe/lightbox";
 import "photoswipe/style.css";
 import { optimizeImageUrl } from "@/utils/sanity";
+import { useLikedArtworks } from "@/utils/use-liked-artworks";
+import { GalleryCard, SimpleGalleryCard, isAvailable } from "@/components/gallery-card";
 
 // Grid thumbnails render at up to 520px wide (see maw={520} below) — request
 // a resized image instead of shipping the full-resolution original. The
@@ -50,8 +43,8 @@ const transformGalleryApi = (
       width: LIGHTBOX_WIDTH,
     }),
     size: {
-      height: 0,
-      width: 0,
+      height: gallery.size?.height ?? 0,
+      width: gallery.size?.width ?? 0,
     },
     date: gallery.created_at
       ? new Date(gallery.created_at).toLocaleDateString()
@@ -75,6 +68,7 @@ function GalleryPage() {
   const { data: albums, isPlaceholderData: isAlbumsPlaceholder } =
     useCategoriesWithCount();
   const [activeTab, setActiveTab] = useState("all");
+  const { isLiked, toggleLike } = useLikedArtworks();
 
   const ITEMS_PER_PAGE = 12;
   const isAllTab = activeTab === "all";
@@ -124,15 +118,15 @@ function GalleryPage() {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  // Create tabs from all albums
+  // Show every album defined in Sanity as a tab, even ones with no artwork
+  // tagged yet — that way a newly-created album is visible right away
+  // instead of silently disappearing until something is added to it.
   const tabs = [
     { value: "all", label: "All" },
-    ...(albums
-      ?.filter((album) => album.galleryCount > 0)
-      .map((album) => ({
-        value: album.slug,
-        label: album.title,
-      })) || []),
+    ...(albums?.map((album) => ({
+      value: album.slug,
+      label: album.title,
+    })) || []),
   ];
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
@@ -182,94 +176,59 @@ function GalleryPage() {
           mih={400}
         >
           <Tabs.Panel value={activeTab} pt='xl' className='w-full'>
-            <Box
-              id='gallery-grid'
-              className='w-full gap-3 grid'
-              style={{
-                gridTemplateColumns:
-                  "repeat(auto-fill,minmax(min(300px,100%),1fr))",
-                gridAutoRows: "1fr",
-              }}
-            >
-              {allArtworks.map((artwork, idx) => (
-                <Card
-                  key={artwork.id}
-                  shadow='none'
-                  padding='lg'
-                  radius='sm'
-                  withBorder
-                  data-aos='fade-up'
-                  data-aos-delay={Math.min(idx * 70, 420)}
-                  data-aos-disabled={isPlaceholderData}
-                >
-                  <Card.Section inheritPadding py='lg' h={"100%"} flex={1}>
-                    <Box
-                      style={{
-                        backgroundColor: "#f0f0f0",
-                        position: "relative",
-                        height: "100%",
-                      }}
-                    >
-                      <a
-                        href={artwork.fullImage || artwork.image || undefined}
-                        data-pswp-src={artwork.fullImage || artwork.image}
-                        data-pswp-width='600'
-                        data-pswp-height='800'
-                        target='_blank'
-                        rel='noopener'
-                        style={{
-                          cursor: "zoom-in",
-                          display: "block",
-                          height: "100%",
-                        }}
-                      >
-                        <Image
-                          src={artwork.image}
-                          w='100%'
-                          h={"100%"}
-                          maw={520}
-                          mx='auto'
-                          alt={artwork.title}
-                          fit='cover'
-                          radius='sm'
-                          loading='lazy'
-                        />
-                      </a>
-                      <ActionIcon
-                        variant='transparent'
-                        color='white'
-                        radius='xl'
-                        size='lg'
-                        style={{
-                          position: "absolute",
-                          top: 10,
-                          right: 10,
-                        }}
-                        aria-label='Save post'
-                      >
-                        <IconHeart size={18} />
-                      </ActionIcon>
-                    </Box>
-                  </Card.Section>
-                </Card>
-              ))}
+            {allArtworks.length === 0 && !isPlaceholderData ? (
+              <Text c='dimmed' ta='center' py={60}>
+                {isAllTab
+                  ? "No artwork yet — check back soon."
+                  : "No artwork in this category yet."}
+              </Text>
+            ) : (
+              <SimpleGrid
+                id='gallery-grid'
+                cols={{ base: 1, sm: 2, lg: 3 }}
+                spacing='lg'
+              >
+                {allArtworks.map((artwork, idx) =>
+                  isAvailable(artwork) ? (
+                    <GalleryCard
+                      key={artwork.id}
+                      gallery={artwork}
+                      index={idx}
+                      skeleton={isPlaceholderData}
+                      photoSwipeSrc={artwork.fullImage || artwork.image}
+                      liked={isLiked(artwork.id)}
+                      onToggleLike={() => toggleLike(artwork.id)}
+                    />
+                  ) : (
+                    <SimpleGalleryCard
+                      key={artwork.id}
+                      gallery={artwork}
+                      index={idx}
+                      skeleton={isPlaceholderData}
+                      photoSwipeSrc={artwork.fullImage || artwork.image}
+                      liked={isLiked(artwork.id)}
+                      onToggleLike={() => toggleLike(artwork.id)}
+                    />
+                  )
+                )}
+              </SimpleGrid>
+            )}
 
-              {/* Infinite scroll trigger */}
-              {hasNextPage && (
-                <Box
-                  ref={loadMoreRef}
-                  className='col-span-full flex justify-center py-8'
-                >
-                  <Box className='text-center'>
-                    {isFetchingNextPage ? (
-                      <Box className='animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto' />
-                    ) : (
-                      <p className='text-gray-500'>Loading more...</p>
-                    )}
-                  </Box>
+            {/* Infinite scroll trigger */}
+            {hasNextPage && (
+              <Box
+                ref={loadMoreRef}
+                className='flex justify-center py-8'
+              >
+                <Box className='text-center'>
+                  {isFetchingNextPage ? (
+                    <Box className='animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto' />
+                  ) : (
+                    <p className='text-gray-500'>Loading more...</p>
+                  )}
                 </Box>
-              )}
-            </Box>
+              </Box>
+            )}
           </Tabs.Panel>
         </SectionTabs>
       </Container>
