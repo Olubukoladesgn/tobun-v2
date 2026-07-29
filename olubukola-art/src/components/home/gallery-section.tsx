@@ -15,7 +15,11 @@ import { useAlbums, useFeaturedGalleries } from "@/builders/gallery/hooks";
 import { BookingServiceModal } from "../modals/booking-service";
 import { MakeEnquiryModal } from "../modals/make-enquiry";
 import { FeaturedGalleriesQueryResult } from "@/builders/sanity.types";
-import { GalleryCard, SimpleGalleryCard, isAvailable } from "@/components/gallery-card";
+import {
+  GalleryCard,
+  SimpleGalleryCard,
+  isAvailable,
+} from "@/components/gallery-card";
 
 import type { ArtworkCardProps } from "@/types";
 import clsx from "clsx";
@@ -105,7 +109,7 @@ export function GallerySection() {
 
   return (
     <Container
-      size='full'
+      size="full"
       maw={MAX_WIDTH}
       pt={{
         base: 30,
@@ -116,7 +120,7 @@ export function GallerySection() {
       }}
     >
       <SectionTitle
-        subtitle='CURATED SELECTIONS'
+        subtitle="CURATED SELECTIONS"
         title={`Our ${title}`}
         id={PAGES.GALLERY}
       />
@@ -129,9 +133,9 @@ export function GallerySection() {
         mih={400}
         skeleton={isPlaceholderData}
       >
-        <Tabs.Panel value={activeTab} pt='xl'>
+        <Tabs.Panel value={activeTab} pt="xl">
           <SimpleGrid
-            cols={{ base: 1, sm: 2, md: 3, lg: 4 }}
+            cols={{ base: 1, sm: 2, md: 3, lg: 3 }}
             spacing={{
               base: 10,
               md: 15,
@@ -177,7 +181,7 @@ export function GallerySection() {
         opened={bookingOpened}
         onClose={() => setBookingOpened(false)}
         services={getFilteredGalleries(activeTab)}
-        modalType='gallery'
+        modalType="gallery"
       />
     </Container>
   );
@@ -195,19 +199,19 @@ const ActionCard = ({
   skeleton,
 }: ActionCardProps) => (
   <Card
-    shadow='none'
-    padding='lg'
-    radius='sm'
-    className='h-full'
-    data-aos='fade-up'
+    shadow="none"
+    padding="lg"
+    radius="sm"
+    className="h-full"
+    data-aos="fade-up"
     data-aos-delay={420}
   >
-    <Stack className='h-full' gap='sm' justify='center'>
+    <Stack className="h-full" gap="sm" justify="center">
       <Button
         fullWidth
-        size='md'
-        color='dark'
-        radius='sm'
+        size="md"
+        color="dark"
+        radius="sm"
         h={48}
         onClick={onEnquiryClick}
         className={clsx({ skeleton })}
@@ -216,10 +220,10 @@ const ActionCard = ({
       </Button>
       <Button
         fullWidth
-        size='md'
-        variant='outline'
-        color='gray'
-        radius='sm'
+        size="md"
+        variant="outline"
+        color="gray"
+        radius="sm"
         h={48}
         styles={{
           root: { color: "var(--mantine-color-dark-9)" },

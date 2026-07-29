@@ -13,6 +13,7 @@ import { useServices, useStatsSection } from "@/builders/site/hooks";
 import { PAGES } from "@/utils/enums";
 import { Link } from "@tanstack/react-router";
 import { optimizeImageUrl } from "@/utils/sanity";
+import { useHashNavClick } from "@/hooks/use-hash-nav-click";
 
 // Category tiles render at roughly 140px square (see the auto-fill grid
 // below) — request a resized image instead of the full-resolution original.
@@ -22,6 +23,7 @@ export function HeroSection() {
   const { data: services, isPlaceholderData: isLoading } = useServices();
   const { data: statsData } = useStatsSection();
   const stats = statsData?.stats ?? [];
+  const handleHashClick = useHashNavClick();
 
   const categories = (services ?? [])
     .map((service) => ({
@@ -30,7 +32,7 @@ export function HeroSection() {
       // so guard with optional chaining instead of assuming one exists.
       image: optimizeImageUrl(
         service.hero_image?.url || service.image?.url || null,
-        { width: CATEGORY_IMAGE_WIDTH }
+        { width: CATEGORY_IMAGE_WIDTH },
       ),
     }))
     // Skip categories with no image uploaded in Sanity yet, rather than
@@ -138,6 +140,7 @@ export function HeroSection() {
                 component={Link}
                 to={PAGES.HOME}
                 hash={PAGES.SERVICES}
+                onClick={handleHashClick(PAGES.HOME, PAGES.SERVICES)}
                 flex={1}
                 size="lg"
                 variant="subtle"

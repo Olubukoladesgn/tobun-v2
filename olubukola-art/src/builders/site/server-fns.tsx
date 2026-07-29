@@ -3,7 +3,6 @@ import {
   serviceApi,
   testimonialApi,
   faqApi,
-  eventApi,
   companyApi,
   advertsApi,
   statsApi,
@@ -45,19 +44,6 @@ export const getAllFaqs = createServerFn({ method: "GET" }).handler(
 export const getFeaturedFaqs = createServerFn({ method: "GET" }).handler(
   async () => {
     return (await faqApi.getFeaturedFaqs()) as any;
-  }
-);
-
-// Event server functions
-export const getAllEvents = createServerFn({ method: "GET" }).handler(
-  async () => {
-    return (await eventApi.getAllEvents()) as any;
-  }
-);
-
-export const getUpcomingEvents = createServerFn({ method: "GET" }).handler(
-  async () => {
-    return (await eventApi.getUpcomingEvents()) as any;
   }
 );
 

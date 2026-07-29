@@ -3,8 +3,10 @@ import { IconBrandTiktok, IconBrandYoutube } from "@tabler/icons-react";
 import { MAX_WIDTH } from "@/utils/constants";
 import { Link } from "@tanstack/react-router";
 import { PAGES, SOCIAL_MEDIA } from "@/utils/enums";
+import { useHashNavClick } from "@/hooks/use-hash-nav-click";
 
 export function Footer() {
+  const handleHashClick = useHashNavClick();
   return (
     <footer className="sm:sticky bottom-0 mt-auto">
       <div className="bg-white text-black border-t border-gray-200">
@@ -17,6 +19,7 @@ export function Footer() {
                   component={Link}
                   to={PAGES.HOME}
                   hash={PAGES.CONTACT}
+                  onClick={handleHashClick(PAGES.HOME, PAGES.CONTACT)}
                   fz={18}
                   fw={400}
                   className="font-poppins"
@@ -29,6 +32,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.CONTACT}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.CONTACT)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -39,6 +43,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.FAQS}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.FAQS)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -49,6 +54,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.CONTACT}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.CONTACT)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -67,6 +73,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.GALLERY}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.GALLERY)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -85,8 +92,18 @@ export function Footer() {
                   </Text>
                   <Text
                     component={Link}
+                    to={PAGES.EVENTS}
+                    fz={14}
+                    c="dimmed"
+                    className="font-poppins"
+                  >
+                    Events
+                  </Text>
+                  <Text
+                    component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.SERVICES}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.SERVICES)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -100,6 +117,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.ADS}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.ADS)}
                   >
                     Advertisement
                   </Text>
@@ -127,6 +145,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.ABOUT}
                     hash={PAGES.CORE_VALUES}
+                    onClick={handleHashClick(PAGES.ABOUT, PAGES.CORE_VALUES)}
                   >
                     Our Values
                   </Text>
@@ -134,6 +153,7 @@ export function Footer() {
                     component={Link}
                     to={PAGES.HOME}
                     hash={PAGES.SERVICES}
+                    onClick={handleHashClick(PAGES.HOME, PAGES.SERVICES)}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -148,6 +168,7 @@ export function Footer() {
                   component={Link}
                   to={PAGES.HOME}
                   hash={PAGES.CONTACT}
+                  onClick={handleHashClick(PAGES.HOME, PAGES.CONTACT)}
                   fz={18}
                   fw={400}
                   className="font-poppins"

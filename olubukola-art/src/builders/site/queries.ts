@@ -43,17 +43,6 @@ export const allFaqsQuery =
   "featured": coalesce(featured, false)
 }`);
 
-export const allEventsQuery =
-  defineQuery(`*[_type == "event"] | order(_createdAt desc) {
-  _id,
-  _type,
-  "slug": coalesce(slug.current, ""),
-  image {
-    "url": coalesce(asset->url, null),
-    "alt": coalesce(alt, "")
-  }
-}`);
-
 export const allCompaniesQuery =
   defineQuery(`*[_type == "company"] | order(title asc) {
   _id,
@@ -103,17 +92,6 @@ export const featuredFaqsQuery =
   "answer": coalesce(answer, ""),
   "order": coalesce(order, 0),
   "featured": coalesce(featured, false)
-}`);
-
-export const upcomingEventsQuery =
-  defineQuery(`*[_type == "event"] | order(_createdAt desc) {
-  _id,
-  _type,
-  "slug": coalesce(slug.current, ""),
-   image {
-    "url": coalesce(asset->url, null),
-    "alt": coalesce(alt, "")
-  }
 }`);
 
 export const advertsSectionQuery =

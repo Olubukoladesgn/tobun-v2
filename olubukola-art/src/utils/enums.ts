@@ -4,6 +4,7 @@ export enum PAGES {
   SERVICES = "services",
   GALLERY = "/gallery",
   BLOG = "/blog",
+  EVENTS = "/events",
   FAQS = "faqs",
   CONTACT = "contact",
   CORE_VALUES = "core-values",
@@ -12,7 +13,7 @@ export enum PAGES {
 
 export enum SOCIAL_MEDIA {
   YOUTUBE = "https://www.youtube.com/@olubukolaart",
-  TIKTOK = "https://www.tiktok.com/@olubukolaart",
+  TIKTOK = "https://www.tiktok.com/@olubukola.art",
   LINKEDIN = "https://www.linkedin.com/in/olubukola-tobun-27747a318",
   EMAIL = "olubukolaart@gmail.com",
   DEFAULT_EMAIL = "booking@olubukola.com",

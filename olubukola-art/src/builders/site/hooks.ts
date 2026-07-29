@@ -6,8 +6,6 @@ import {
   getAllTestimonials,
   getAllFaqs,
   getFeaturedFaqs,
-  getAllEvents,
-  getUpcomingEvents,
   getAllCompanies,
   getAdvertsSection,
   getStatsSection,
@@ -15,12 +13,10 @@ import {
 import {
   services,
   testimonials,
-  events,
   faqs,
   companies,
   featuredServices,
   featuredFaqs,
-  upcomingEvents,
   statsSection,
 } from "./placeholder";
 
@@ -72,23 +68,6 @@ export const useFeaturedFaqs = () => {
     queryKey: ["faqs", "featured"],
     queryFn: getFeaturedFaqs,
     placeholderData: featuredFaqs,
-  });
-};
-
-// Event hooks
-export const useEvents = () => {
-  return useQuery({
-    queryKey: ["events"],
-    queryFn: getAllEvents,
-    placeholderData: events,
-  });
-};
-
-export const useUpcomingEvents = () => {
-  return useQuery({
-    queryKey: ["events", "upcoming"],
-    queryFn: getUpcomingEvents,
-    placeholderData: upcomingEvents,
   });
 };
 

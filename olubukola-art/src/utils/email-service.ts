@@ -17,6 +17,17 @@ export interface SubscriptionEmailData {
   email: string;
 }
 
+// Kept deliberately separate from BookingEmailData — the header's general
+// "Contact Us" form is a simple message, not an art booking/enquiry, so it
+// gets its own minimal shape rather than reusing (and being coupled to)
+// the booking modal's fields.
+export interface ContactEmailData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  message: string;
+}
+
 interface SendEmailWithMailjetProps {
   from: { email: string; name: string };
   to: { email: string; name: string };
@@ -55,6 +66,36 @@ export function generateBookingEmailHTML(data: BookingEmailData): string {
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 14px;">
           <p>This ${data.eventType ? "event enquiry request" : "booking request"} was submitted through the Olubukola Art website.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}
+
+export function generateContactEmailHTML(data: ContactEmailData): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>New Contact Message</title>
+    </head>
+    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+      <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">
+          New Contact Message from Olubukola Art
+        </h2>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+          <p style="margin: 10px 0;"><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
+          <p style="margin: 10px 0;"><strong>Email:</strong> <a href="mailto:${data.email}" style="color: #3498db;">${data.email}</a></p>
+          <p style="margin: 10px 0;"><strong>Message:</strong></p>
+          <p style="margin: 10px 0; white-space: pre-wrap;">${data.message}</p>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 14px;">
+          <p>This message was submitted through the "Contact Us" form on the Olubukola Art website.</p>
         </div>
       </div>
     </body>
@@ -270,6 +311,29 @@ export async function sendBookingEmail(data: BookingEmailData) {
   } catch (error) {
     console.error("Email sending failed:", error);
     throw new Error("Failed to send email");
+  }
+}
+
+export async function sendContactEmailWithMailjet(data: ContactEmailData) {
+  const emailContent = generateContactEmailHTML(data);
+
+  return await sendEmailWithMailjet({
+    to: { email: SOCIAL_MEDIA.EMAIL, name: "Olubukola Art" },
+    from: {
+      email: SOCIAL_MEDIA.DEFAULT_EMAIL,
+      name: `${data.firstName} ${data.lastName}`,
+    },
+    subject: `New Contact Message from ${data.firstName} ${data.lastName}`,
+    htmlContent: emailContent,
+  });
+}
+
+export async function sendContactEmail(data: ContactEmailData) {
+  try {
+    return await sendContactEmailWithMailjet(data);
+  } catch (error) {
+    console.error("Contact email sending failed:", error);
+    throw new Error("Failed to send contact message");
   }
 }
 

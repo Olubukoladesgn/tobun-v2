@@ -5,6 +5,7 @@ import { ValuesSection } from "@/components/home/values-section";
 import { ServicesSection } from "@/components/home/services-section";
 import { GallerySection } from "@/components/home/gallery-section";
 import { BlogSection } from "@/components/home/blog-section";
+import { EventsSection } from "@/components/home/events-section";
 import { MeetSection } from "@/components/home/meet-section";
 import { FAQSection } from "@/components/home/faq-section";
 import { ContactSection } from "@/components/home/contact-section";
@@ -25,6 +26,7 @@ function Home() {
       <ServicesSection />
       <GallerySection />
       <BlogSection />
+      <EventsSection />
       <MeetSection />
       <FAQSection />
       <ContactSection />

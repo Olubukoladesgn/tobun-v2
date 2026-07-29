@@ -9,12 +9,15 @@ export * from "./gallery/hooks";
 export { blogApi, authorApi, postCategoryApi } from "./blog/api";
 export * from "./blog/hooks";
 
+// Event exports
+export { eventApi } from "./events/api";
+export * from "./events/hooks";
+
 // Site exports
 export {
   serviceApi,
   testimonialApi,
   faqApi,
-  eventApi,
   companyApi,
   advertsApi,
   statsApi,

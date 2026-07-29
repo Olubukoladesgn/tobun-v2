@@ -1,5 +1,9 @@
 import { ActionIcon, Box, Card, Image, Stack, Text, Title } from "@mantine/core";
-import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
+import {
+  IconHeart,
+  IconHeartFilled,
+  IconPhotoOff,
+} from "@tabler/icons-react";
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { formatDimensions, formatPrice } from "@/utils/formatters";
@@ -7,6 +11,23 @@ import type { ArtworkCardProps } from "@/types";
 
 export const isAvailable = (gallery: ArtworkCardProps) =>
   gallery.availability === "available";
+
+// Some gallery documents in Sanity don't have a main_image uploaded yet,
+// so `gallery.image` comes through as undefined. Rendering <Image src={undefined}>
+// silently shows nothing but the box's own background color — an "empty
+// white container" with no indication anything's wrong. Show an explicit
+// placeholder instead so it reads as "no image yet" rather than a bug.
+const NoImagePlaceholder = () => (
+  <Box
+    className="flex flex-col items-center justify-center gap-2"
+    style={{ height: "100%", width: "100%", color: "var(--mantine-color-gray-5)" }}
+  >
+    <IconPhotoOff size={32} stroke={1.5} />
+    <Text fz={12} c="gray.5">
+      No image yet
+    </Text>
+  </Box>
+);
 
 interface LikeButtonProps {
   liked: boolean;
@@ -90,20 +111,24 @@ export const GalleryCard = ({
           position: "relative",
         }}
       >
-        <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-          <Image
-            src={gallery.image}
-            h={400}
-            w='100%'
-            maw={520}
-            mx='auto'
-            alt={gallery.title}
-            fit='cover'
-            radius='sm'
-            loading='lazy'
-            className={clsx({ skeleton })}
-          />
-        </ImageFrame>
+        {gallery.image ? (
+          <ImageFrame photoSwipeSrc={photoSwipeSrc}>
+            <Image
+              src={gallery.image}
+              h={400}
+              w='100%'
+              maw={520}
+              mx='auto'
+              alt={gallery.title}
+              fit='cover'
+              radius='sm'
+              loading='lazy'
+              className={clsx({ skeleton })}
+            />
+          </ImageFrame>
+        ) : (
+          <NoImagePlaceholder />
+        )}
         <Text
           className={clsx("font-playball", { skeleton })}
           fz={18}
@@ -173,19 +198,23 @@ export const SimpleGalleryCard = ({
         }}
         className={clsx({ skeleton })}
       >
-        <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-          <Image
-            src={gallery.image}
-            w='100%'
-            h='100%'
-            maw={520}
-            mx='auto'
-            alt={gallery.title}
-            fit='cover'
-            radius='sm'
-            loading='lazy'
-          />
-        </ImageFrame>
+        {gallery.image ? (
+          <ImageFrame photoSwipeSrc={photoSwipeSrc}>
+            <Image
+              src={gallery.image}
+              w='100%'
+              h='100%'
+              maw={520}
+              mx='auto'
+              alt={gallery.title}
+              fit='cover'
+              radius='sm'
+              loading='lazy'
+            />
+          </ImageFrame>
+        ) : (
+          <NoImagePlaceholder />
+        )}
         {onToggleLike && (
           <LikeButton liked={Boolean(liked)} onToggle={onToggleLike} />
         )}

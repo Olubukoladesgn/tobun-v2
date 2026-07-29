@@ -1,12 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Box, Container, Image, SimpleGrid, Stack, Tabs, Text } from "@mantine/core";
+import {
+  Box,
+  Container,
+  Image,
+  SimpleGrid,
+  Stack,
+  Tabs,
+  Text,
+  VisuallyHidden,
+} from "@mantine/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { SectionTitle } from "@/components/section-title";
 import { SectionTabs } from "@/components/shared/section-tabs";
 import { BlogPostCard } from "@/components/blog/post-card";
 import { MAX_WIDTH } from "@/utils/constants";
-import { usePostsInfinite, usePostsByRangeInfinite } from "@/builders/blog/hooks";
+import {
+  usePostsInfinite,
+  usePostsByRangeInfinite,
+} from "@/builders/blog/hooks";
 import { optimizeImageUrl } from "@/utils/sanity";
 import type { AllPostsQueryResult } from "@/builders/sanity.types";
 import type { BlogPostProps } from "@/types";
@@ -23,7 +34,8 @@ const transformPostApi = (post: AllPostsQueryResult[0]): BlogPostProps => ({
   slug: post.slug,
   title: post.title,
   authorName: post.author?.name ?? undefined,
-  authorImage: optimizeImageUrl(post.author?.image?.url, { width: 150 }) ?? undefined,
+  authorImage:
+    optimizeImageUrl(post.author?.image?.url, { width: 150 }) ?? undefined,
   excerpt: post.excerpt || "",
   image:
     optimizeImageUrl(post.main_image?.url, { width: 700 }) ??
@@ -54,7 +66,7 @@ function BlogIndex() {
         label: `${EARLIEST_YEAR - 1}-${OLDEST_ARCHIVE_YEAR}`,
       },
     ],
-    [years]
+    [years],
   );
 
   const [activeTab, setActiveTab] = useState("all");
@@ -75,7 +87,7 @@ function BlogIndex() {
   const rangeInfinite = usePostsByRangeInfinite(
     rangeStart,
     rangeEnd,
-    POSTS_PER_PAGE
+    POSTS_PER_PAGE,
   );
   const infiniteQuery = isAllTab ? allInfinite : rangeInfinite;
 
@@ -84,7 +96,7 @@ function BlogIndex() {
 
   const posts = useMemo(
     () => data?.pages.flatMap((page) => page.data.map(transformPostApi)) ?? [],
-    [data]
+    [data],
   );
 
   const loadMore = useCallback(() => {
@@ -104,7 +116,7 @@ function BlogIndex() {
           loadMore();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     observer.observe(loadMoreRef.current);
@@ -119,39 +131,48 @@ function BlogIndex() {
 
   return (
     <Stack gap={0} flex={1}>
-      <Image src='/svgs/blog-hero.svg' alt='Blog Hero' loading='eager' />
-      <Container
-        size='full'
-        py={{ base: 30, md: 60 }}
-        w='100%'
-        maw={MAX_WIDTH}
-      >
-        <Stack gap={0} mb={20}>
-          <SectionTitle
-            subtitle='OUR TOPPEST ACHIEVEMENT GIST'
-            title='All Blog Posts'
-            skeleton={isLoading}
-          />
-        </Stack>
+      {/* This graphic has the title/subtitle/copy baked directly into it
+          (now as a vector trace, same 2560x1106 design as the original
+          jpeg), unlike the plain decorative SVGs used on the other pages —
+          so it's bounded to the same aspect ratio the old plain SVG hero
+          used (~3.69:1) instead of its native, much taller ratio, which is
+          what was pushing it out too long and making the seam under the
+          Nav feel off. Cropping from the top keeps the baked-in text/pill
+          fully visible. */}
+      <Box style={{ aspectRatio: "1920 / 520", overflow: "hidden" }}>
+        <Image
+          src="/images/blog-hero-image.jpeg"
+          alt="Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
+          loading="eager"
+          h="100%"
+          w="100%"
+          fit="cover"
+          style={{ objectPosition: "top" }}
+        />
+      </Box>
+      <Container size="full" py={{ base: 30, md: 60 }} w="100%" maw={MAX_WIDTH}>
+        <VisuallyHidden>
+          <Text component="h1">All Blog Posts</Text>
+        </VisuallyHidden>
 
         <SectionTabs
           value={activeTab}
           onChange={(value) => setActiveTab(value || "all")}
-          defaultValue='all'
+          defaultValue="all"
           tabs={tabs}
           mih={400}
         >
-          <Tabs.Panel value={activeTab} pt='xl' className='w-full'>
+          <Tabs.Panel value={activeTab} pt="xl" className="w-full">
             {posts.length === 0 && !isLoading ? (
-              <Text c='dimmed' ta='center' py={60}>
+              <Text c="dimmed" ta="center" py={60}>
                 {emptyMessage}
               </Text>
             ) : (
-              <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing='lg'>
+              <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg">
                 {posts.map((post, idx) => (
                   <Box
                     key={post.id}
-                    data-aos='fade-up'
+                    data-aos="fade-up"
                     data-aos-delay={Math.min(idx * 70, 420)}
                   >
                     <BlogPostCard post={post} skeleton={isLoading} />
@@ -161,12 +182,12 @@ function BlogIndex() {
             )}
 
             {hasNextPage && (
-              <Box className='flex justify-center py-8' ref={loadMoreRef}>
-                <Box className='text-center'>
+              <Box className="flex justify-center py-8" ref={loadMoreRef}>
+                <Box className="text-center">
                   {isFetchingNextPage ? (
-                    <Box className='animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto' />
+                    <Box className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto" />
                   ) : (
-                    <p className='text-gray-500'>Loading more...</p>
+                    <p className="text-gray-500">Loading more...</p>
                   )}
                 </Box>
               </Box>

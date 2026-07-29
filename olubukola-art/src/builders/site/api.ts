@@ -1,6 +1,5 @@
 import { sanityClient } from "../client";
 import {
-  AllEventsQueryResult,
   AllFaqsQueryResult,
   AllCompaniesQueryResult,
   AllServicesQueryResult,
@@ -8,18 +7,15 @@ import {
   FeaturedFaqsQueryResult,
   FeaturedServicesQueryResult,
   ServiceBySlugQueryResult,
-  UpcomingEventsQueryResult,
 } from "../sanity.types";
 import {
   allServicesQuery,
   allTestimonialsQuery,
   allFaqsQuery,
-  allEventsQuery,
   allCompaniesQuery,
   featuredServicesQuery,
   serviceBySlugQuery,
   featuredFaqsQuery,
-  upcomingEventsQuery,
   advertsSectionQuery,
   statsSectionQuery,
 } from "./queries";
@@ -86,28 +82,6 @@ export const faqApi = {
     } catch (error) {
       console.error("Error fetching featured FAQs:", error);
       throw new Error("Failed to fetch featured FAQs");
-    }
-  },
-};
-
-export const eventApi = {
-  async getAllEvents(): Promise<AllEventsQueryResult> {
-    try {
-      const events = await sanityClient.fetch(allEventsQuery);
-      return events;
-    } catch (error) {
-      console.error("Error fetching events:", error);
-      throw new Error("Failed to fetch events");
-    }
-  },
-
-  async getUpcomingEvents(): Promise<UpcomingEventsQueryResult> {
-    try {
-      const events = await sanityClient.fetch(upcomingEventsQuery);
-      return events;
-    } catch (error) {
-      console.error("Error fetching upcoming events:", error);
-      throw new Error("Failed to fetch upcoming events");
     }
   },
 };

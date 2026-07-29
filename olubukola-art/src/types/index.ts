@@ -42,6 +42,17 @@ export interface BlogPostProps {
   authorImage?: string;
 }
 
+export interface EventCardProps {
+  id: string;
+  slug?: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  eventDate: string | null;
+  location: string;
+  isPaid: boolean;
+}
+
 export interface TestimonialProps {
   id: string;
   name: string;

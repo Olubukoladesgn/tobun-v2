@@ -2,7 +2,6 @@ import { faker } from "@faker-js/faker";
 import type {
   AllServicesQueryResult,
   AllTestimonialsQueryResult,
-  AllEventsQueryResult,
   AllFaqsQueryResult,
   AllCompaniesQueryResult,
   FeaturedServicesQueryResult,
@@ -100,36 +99,6 @@ export const generateTestimonials = (
       url: `https://via.placeholder.com/100x100?text=Avatar+${i + 1}`,
       alt: faker.person.fullName(),
     },
-  }));
-};
-
-// Generate placeholder events
-export const generateEvents = (count: number = 8): AllEventsQueryResult => {
-  const eventTitles = [
-    "Holiday Fun Package",
-    "Summer Art Workshop",
-    "Spring Exhibition Opening",
-    "Winter Creative Session",
-    "Autumn Art Festival",
-    "Children's Art Day",
-    "Corporate Team Building",
-    "Private Art Class",
-  ];
-
-  return Array.from({ length: count }, (_, i) => ({
-    _id: `event-${i + 1}`,
-    _type: "event",
-    title:
-      eventTitles[i % eventTitles.length] ||
-      faker.lorem.words({ min: 2, max: 4 }),
-    slug: faker.helpers.slugify(
-      eventTitles[i % eventTitles.length] ||
-        faker.lorem.words({ min: 2, max: 4 }),
-    ),
-    description: "",
-    date: null,
-    location: "",
-    image: null,
   }));
 };
 
@@ -256,7 +225,6 @@ export const generateCompanies = (
 // Pre-generated placeholder data
 export const services = generateServices(8);
 export const testimonials = generateTestimonials(12);
-export const events = generateEvents(8);
 export const faqs = generateFaqs(5);
 export const companies = generateCompanies(8);
 
@@ -265,11 +233,6 @@ export const featuredServices: FeaturedServicesQueryResult = [];
 
 // Helper to get featured FAQs
 export const featuredFaqs = faqs.filter((faq) => faq.featured);
-
-// Helper to get upcoming events
-export const upcomingEvents = events
-  .filter((event) => new Date(event.date!) > new Date())
-  .sort((a, b) => new Date(a.date!).getTime() - new Date(b.date!).getTime());
 
 // Placeholder stats section (shown on the hero and About page until Sanity loads)
 export const statsSection = {

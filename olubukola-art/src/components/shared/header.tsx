@@ -13,7 +13,8 @@ import { IconPhoneCall } from "@tabler/icons-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { PAGES } from "@/utils/enums";
-import { MakeEnquiryModal } from "@/components/modals/make-enquiry";
+import { ContactModal } from "@/components/modals/contact-us";
+import { useHashNavClick } from "@/hooks/use-hash-nav-click";
 
 export function Header() {
   const navItems: { label: string; to: string; hash?: string }[] = [
@@ -23,11 +24,13 @@ export function Header() {
     { label: "Gallery", to: PAGES.GALLERY },
     // { label: "Blog", to: PAGES.HOME, hash: PAGES.BLOG },
     { label: "Blog", to: "/blog" },
+    { label: "Events", to: PAGES.EVENTS },
     { label: "FAQs", to: PAGES.HOME, hash: PAGES.FAQS },
   ];
   const [opened, setOpened] = useState(false);
-  const [enquiryOpened, setEnquiryOpened] = useState(false);
+  const [contactOpened, setContactOpened] = useState(false);
   const location = useLocation();
+  const handleHashClick = useHashNavClick();
 
   // Anchor-only items (Services, FAQs) share the "/" path with Home, so
   // only items that represent a real distinct route get an active state.
@@ -71,6 +74,7 @@ export function Header() {
                     component={Link}
                     to={item.to}
                     {...(item.hash ? { hash: item.hash } : {})}
+                    onClick={handleHashClick(item.to, item.hash)}
                     className="font-segoe cursor-pointer hover:text-purple-300 transition-colors"
                     fz={16}
                     fw={active ? 700 : 400}
@@ -93,7 +97,7 @@ export function Header() {
               color="purple"
               radius="xs"
               rightSection={<IconPhoneCall size={18} />}
-              onClick={() => setEnquiryOpened(true)}
+              onClick={() => setContactOpened(true)}
             >
               Contact Us
             </Button>
@@ -149,7 +153,10 @@ export function Header() {
                         component={Link}
                         to={item.to}
                         {...(item.hash ? { hash: item.hash } : {})}
-                        onClick={() => toggle(false)}
+                        onClick={(e) => {
+                          handleHashClick(item.to, item.hash)(e);
+                          toggle(false);
+                        }}
                         className="px-4 py-3 text-left hover:bg-black/5 transition-colors w-full"
                         style={{
                           backgroundColor: active
@@ -175,7 +182,7 @@ export function Header() {
                   <Button
                     onClick={() => {
                       toggle(false);
-                      setEnquiryOpened(true);
+                      setContactOpened(true);
                     }}
                     className="transition-colors"
                   >
@@ -193,9 +200,9 @@ export function Header() {
         </Group>
       </Container>
 
-      <MakeEnquiryModal
-        opened={enquiryOpened}
-        onClose={() => setEnquiryOpened(false)}
+      <ContactModal
+        opened={contactOpened}
+        onClose={() => setContactOpened(false)}
       />
     </header>
   );
