@@ -4,12 +4,7 @@ import {
   getRecentUpcomingEvents,
   getEventBySlug,
 } from "./server-fns";
-import { events, upcomingEvents } from "./placeholder";
 import type { EventQueryResult, Temporal } from "./api";
-
-// Re-exported so the /events page can fall back to sample content when
-// Sanity genuinely has no events yet (see the empty-state handling there).
-export { events as placeholderEvents };
 
 interface InfiniteEventsResponse {
   data: EventQueryResult[];
@@ -25,10 +20,9 @@ interface InfiniteEventsResponse {
 // Deliberately no `placeholderData` here (unlike the non-infinite hooks
 // below) — the blog's infinite hooks don't use it either, and adding it
 // here previously meant `isLoading` flipped to false immediately (since
-// placeholder data counts as "data"), so the skeleton state never showed
-// and sample events briefly rendered indistinguishable from real ones. The
-// /events page instead falls back to `placeholderEvents` explicitly, only
-// once loading has finished and there's genuinely nothing in Sanity yet.
+// placeholder data counts as "data"), so the skeleton state never showed.
+// The /events page shows a plain "no events" empty state once loading has
+// finished and there's genuinely nothing in Sanity — no sample/dummy data.
 export const useEventsInfinite = (
   yearStart: string | null,
   yearEnd: string | null,
@@ -53,11 +47,14 @@ export const useEventsInfinite = (
   });
 };
 
+// No placeholderData here either, for the same reason as the infinite query
+// above — the homepage "Upcoming Events" section renders its own skeleton
+// cards while `isLoading` is true, instead of briefly showing a client's
+// visitors a fake made-up event.
 export const useRecentUpcomingEvents = (limit: number = 3) => {
   return useQuery({
     queryKey: ["events", "upcoming", "recent", limit],
     queryFn: () => getRecentUpcomingEvents({ data: limit }),
-    placeholderData: upcomingEvents,
   });
 };
 
@@ -66,6 +63,5 @@ export const useEvent = (slug: string) => {
     queryKey: ["event", slug],
     queryFn: () => getEventBySlug({ data: slug }),
     enabled: !!slug,
-    placeholderData: events.find((event) => event.slug === slug) || null,
   });
 };

@@ -21,11 +21,18 @@ export default defineType({
           if (!slug) return true
 
           const client = context.getClient({apiVersion: '2026-01-01'})
-          const id = context.document?._id?.replace(/^drafts\./, '')
+          // See the identical fix in event.ts: excluding only the
+          // published-or-draft id (not both) made the document being
+          // edited match its own slug and get flagged as a duplicate of
+          // itself.
+          const rawId = context.document?._id
+          const publishedId = rawId?.replace(/^drafts\./, '')
+          const draftId = publishedId ? `drafts.${publishedId}` : undefined
+          const excludeIds = [publishedId, draftId].filter(Boolean)
 
           const existing = await client.fetch(
-            `count(*[_type == "services_section" && slug.current == $slug && _id != $id])`,
-            {slug, id},
+            `count(*[_type == "services_section" && slug.current == $slug && !(_id in $excludeIds)])`,
+            {slug, excludeIds},
           )
 
           return existing === 0 || 'A Services Section already exists.'

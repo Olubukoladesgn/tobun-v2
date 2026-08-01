@@ -19,7 +19,11 @@ export const eventsFilteredPaginatedQuery = defineQuery(`*[
   _id,
   _type,
   "title": coalesce(title, ""),
-  "slug": coalesce(slug.current, ""),
+  // The slug field isn't required in Sanity, so events created without one
+  // would otherwise get "" here — which made their cards unclickable (no
+  // usable /events/$slug URL). Falling back to _id guarantees every event
+  // always resolves to a working detail page link.
+  "slug": coalesce(slug.current, _id),
   "excerpt": coalesce(excerpt, ""),
   event_date,
   _createdAt,
@@ -39,7 +43,11 @@ export const recentUpcomingEventsQuery = defineQuery(`*[
   _id,
   _type,
   "title": coalesce(title, ""),
-  "slug": coalesce(slug.current, ""),
+  // The slug field isn't required in Sanity, so events created without one
+  // would otherwise get "" here — which made their cards unclickable (no
+  // usable /events/$slug URL). Falling back to _id guarantees every event
+  // always resolves to a working detail page link.
+  "slug": coalesce(slug.current, _id),
   "excerpt": coalesce(excerpt, ""),
   event_date,
   _createdAt,
@@ -53,12 +61,16 @@ export const recentUpcomingEventsQuery = defineQuery(`*[
 }`);
 
 export const eventBySlugQuery = defineQuery(`*[
-  _type == "event" && slug.current == $slug
+  _type == "event" && (slug.current == $slug || _id == $slug)
 ][0] {
   _id,
   _type,
   "title": coalesce(title, ""),
-  "slug": coalesce(slug.current, ""),
+  // The slug field isn't required in Sanity, so events created without one
+  // would otherwise get "" here — which made their cards unclickable (no
+  // usable /events/$slug URL). Falling back to _id guarantees every event
+  // always resolves to a working detail page link.
+  "slug": coalesce(slug.current, _id),
   "excerpt": coalesce(excerpt, ""),
   event_date,
   _createdAt,

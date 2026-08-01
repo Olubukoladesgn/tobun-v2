@@ -1,9 +1,12 @@
-import { ActionIcon, Box, Card, Image, Stack, Text, Title } from "@mantine/core";
 import {
-  IconHeart,
-  IconHeartFilled,
-  IconPhotoOff,
-} from "@tabler/icons-react";
+  ActionIcon,
+  Box,
+  Card,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import { IconHeart, IconHeartFilled, IconPhotoOff } from "@tabler/icons-react";
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { formatDimensions, formatPrice } from "@/utils/formatters";
@@ -20,7 +23,11 @@ export const isAvailable = (gallery: ArtworkCardProps) =>
 const NoImagePlaceholder = () => (
   <Box
     className="flex flex-col items-center justify-center gap-2"
-    style={{ height: "100%", width: "100%", color: "var(--mantine-color-gray-5)" }}
+    style={{
+      height: "100%",
+      width: "100%",
+      color: "var(--mantine-color-gray-5)",
+    }}
   >
     <IconPhotoOff size={32} stroke={1.5} />
     <Text fz={12} c="gray.5">
@@ -36,10 +43,10 @@ interface LikeButtonProps {
 
 const LikeButton = ({ liked, onToggle }: LikeButtonProps) => (
   <ActionIcon
-    variant='transparent'
+    variant="transparent"
     color={liked ? "red" : "white"}
-    radius='xl'
-    size='lg'
+    radius="xl"
+    size="lg"
     style={{ position: "absolute", top: 10, right: 10 }}
     aria-label={liked ? "Unlike artwork" : "Like artwork"}
     onClick={(e) => {
@@ -64,10 +71,10 @@ const ImageFrame = ({ photoSwipeSrc, children }: ImageFrameProps) =>
     <a
       href={photoSwipeSrc}
       data-pswp-src={photoSwipeSrc}
-      data-pswp-width='600'
-      data-pswp-height='800'
-      target='_blank'
-      rel='noopener'
+      data-pswp-width="600"
+      data-pswp-height="800"
+      target="_blank"
+      rel="noopener"
       style={{ cursor: "zoom-in", display: "block", height: "100%" }}
     >
       {children}
@@ -96,34 +103,48 @@ export const GalleryCard = ({
   onToggleLike,
 }: GalleryCardProps) => (
   <Card
-    shadow='none'
-    padding='lg'
-    radius='sm'
+    shadow="none"
+    padding="lg"
+    radius="sm"
     withBorder
-    data-aos='fade-up'
+    data-aos="fade-up"
     data-aos-delay={Math.min(index * 70, 420)}
   >
-    <Card.Section inheritPadding pt='lg'>
+    <Card.Section inheritPadding pt="lg">
       <Box
         style={{
           height: 400,
           backgroundColor: "#f0f0f0",
           position: "relative",
+          overflow: "hidden",
+          borderRadius: "var(--mantine-radius-sm)",
         }}
       >
         {gallery.image ? (
           <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-            <Image
+            {/* Blurred, scaled-up copy fills the box behind the real image so
+                a portrait/landscape piece that doesn't match the card's
+                aspect ratio never has to be cropped (fit="cover") or leave
+                bare gray letterboxing (fit="contain" alone) — same pattern
+                used for the blog post hero image. */}
+            <img
+              aria-hidden
+              alt=""
               src={gallery.image}
-              h={400}
-              w='100%'
-              maw={520}
-              mx='auto'
+              className={clsx(
+                "absolute inset-0 h-full w-full scale-110 object-cover opacity-60",
+                { skeleton },
+              )}
+              style={{ filter: "blur(30px)", WebkitFilter: "blur(30px)" }}
+              loading="lazy"
+            />
+            <img
+              src={gallery.image}
               alt={gallery.title}
-              fit='cover'
-              radius='sm'
-              loading='lazy'
-              className={clsx({ skeleton })}
+              className={clsx("relative h-full w-full object-contain", {
+                skeleton,
+              })}
+              loading="lazy"
             />
           </ImageFrame>
         ) : (
@@ -132,7 +153,7 @@ export const GalleryCard = ({
         <Text
           className={clsx("font-playball", { skeleton })}
           fz={18}
-          c='rgba(255, 255, 255, 0.67)'
+          c="rgba(255, 255, 255, 0.67)"
           style={{
             position: "absolute",
             bottom: 10,
@@ -148,7 +169,7 @@ export const GalleryCard = ({
       </Box>
     </Card.Section>
 
-    <Stack gap='xs' mt='md'>
+    <Stack gap="xs" mt="md">
       <Title
         order={4}
         className={clsx("font-playfair", { skeleton })}
@@ -157,16 +178,16 @@ export const GalleryCard = ({
       >
         {gallery.title}
       </Title>
-      <Text fz={15} c='gray.6' className={clsx({ skeleton })}>
+      <Text fz={15} c="gray.6" className={clsx({ skeleton })}>
         {gallery.description}
       </Text>
-      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
+      <Text fz={14} c="gray.7" className={clsx({ skeleton })}>
         Size: {formatDimensions(gallery.size.height, gallery.size.width)}
       </Text>
-      <Text fz={14} c='gray.7' className={clsx({ skeleton })}>
+      <Text fz={14} c="gray.7" className={clsx({ skeleton })}>
         Date: {gallery.date}
       </Text>
-      <Text fz={16} c='red.7' fw={700} className={clsx({ skeleton })}>
+      <Text fz={16} c="red.7" fw={700} className={clsx({ skeleton })}>
         Prize: {formatPrice(gallery.price.currency, gallery.price.amount)}
       </Text>
     </Stack>
@@ -182,34 +203,39 @@ export const SimpleGalleryCard = ({
   onToggleLike,
 }: GalleryCardProps) => (
   <Card
-    shadow='none'
-    padding='lg'
-    radius='sm'
+    shadow="none"
+    padding="lg"
+    radius="sm"
     withBorder
-    data-aos='fade-up'
+    data-aos="fade-up"
     data-aos-delay={Math.min(index * 70, 420)}
   >
-    <Card.Section inheritPadding py='lg' h={450}>
+    <Card.Section inheritPadding py="lg" h={450}>
       <Box
         style={{
           height: "100%",
           backgroundColor: "#f0f0f0",
           position: "relative",
+          overflow: "hidden",
+          borderRadius: "var(--mantine-radius-sm)",
         }}
         className={clsx({ skeleton })}
       >
         {gallery.image ? (
           <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-            <Image
+            <img
+              aria-hidden
+              alt=""
               src={gallery.image}
-              w='100%'
-              h='100%'
-              maw={520}
-              mx='auto'
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60"
+              style={{ filter: "blur(30px)", WebkitFilter: "blur(30px)" }}
+              loading="lazy"
+            />
+            <img
+              src={gallery.image}
               alt={gallery.title}
-              fit='cover'
-              radius='sm'
-              loading='lazy'
+              className="relative h-full w-full object-contain"
+              loading="lazy"
             />
           </ImageFrame>
         ) : (

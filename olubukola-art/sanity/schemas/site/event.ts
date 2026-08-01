@@ -25,11 +25,20 @@ export default defineType({
           if (!slug) return true
 
           const client = context.getClient({apiVersion: '2026-01-01'})
-          const id = context.document?._id?.replace(/^drafts\./, '')
+          // A document being edited can exist in the dataset under either
+          // its published id ("abc123") or its draft id ("drafts.abc123")
+          // depending on whether it's ever been published. Excluding only
+          // one of those forms meant the doc being edited matched its own
+          // slug and counted as a "duplicate" of itself — so *any* slug,
+          // no matter how unique, came back as already taken.
+          const rawId = context.document?._id
+          const publishedId = rawId?.replace(/^drafts\./, '')
+          const draftId = publishedId ? `drafts.${publishedId}` : undefined
+          const excludeIds = [publishedId, draftId].filter(Boolean)
 
           const existing = await client.fetch(
-            `count(*[_type == "event" && slug.current == $slug && _id != $id])`,
-            {slug, id},
+            `count(*[_type == "event" && slug.current == $slug && !(_id in $excludeIds)])`,
+            {slug, excludeIds},
           )
 
           return existing === 0 || 'Slug already exists.'

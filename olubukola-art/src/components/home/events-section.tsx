@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SectionTitle } from "@/components/section-title";
 import { MAX_WIDTH } from "@/utils/constants";
 import { PAGES } from "@/utils/enums";
-import { EventCard } from "@/components/events/event-card";
+import { EventCard, EventCardSkeleton } from "@/components/events/event-card";
 import { useRecentUpcomingEvents } from "@/builders/events/hooks";
 import type { EventQueryResult } from "@/builders/events/api";
 import type { EventCardProps } from "@/types";
@@ -25,7 +25,7 @@ const transformEventApi = (event: EventQueryResult): EventCardProps => ({
 });
 
 export function EventsSection() {
-  const { data: events = [], isPlaceholderData } =
+  const { data: events = [], isLoading } =
     useRecentUpcomingEvents(UPCOMING_EVENTS_COUNT);
 
   const cards = events.map(transformEventApi);
@@ -44,14 +44,20 @@ export function EventsSection() {
       </Box>
 
       <Stack mt={30} gap={40} align="center">
-        {cards.length === 0 && !isPlaceholderData ? (
+        {isLoading ? (
+          <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg" w="100%">
+            {Array.from({ length: UPCOMING_EVENTS_COUNT }).map((_, i) => (
+              <EventCardSkeleton key={i} />
+            ))}
+          </SimpleGrid>
+        ) : cards.length === 0 ? (
           <Text c="dimmed" ta="center" py={40}>
             No upcoming events right now — check back soon.
           </Text>
         ) : (
           <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg" w="100%">
             {cards.map((event) => (
-              <EventCard key={event.id} event={event} skeleton={isPlaceholderData} />
+              <EventCard key={event.id} event={event} />
             ))}
           </SimpleGrid>
         )}
