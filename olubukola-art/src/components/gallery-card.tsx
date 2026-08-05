@@ -1,7 +1,10 @@
 import {
   ActionIcon,
+  Badge,
   Box,
   Card,
+  Group,
+  Image,
   Stack,
   Text,
   Title,
@@ -14,6 +17,24 @@ import type { ArtworkCardProps } from "@/types";
 
 export const isAvailable = (gallery: ArtworkCardProps) =>
   gallery.availability === "available";
+
+// "sold" pieces still get the full info card (with a "Sold" badge over the
+// image) since a client may want to show what a piece went for — only
+// "not_for_sale" pieces drop the bottom container entirely. On top of that,
+// a piece with no description or no price entered in Sanity yet has nothing
+// worth showing in that container even if it's technically available/sold,
+// so it falls back to the image-only card too rather than showing a mostly
+// empty info block.
+export const hasCompleteInfo = (gallery: ArtworkCardProps) =>
+  gallery.availability !== "not_for_sale" &&
+  Boolean(gallery.description?.trim()) &&
+  gallery.price.amount > 0;
+
+// Keeps GalleryCard's own info block a consistent height regardless of how
+// much the title/description wrap, so full cards line up with each other.
+// Image-only cards (SimpleGalleryCard) intentionally don't try to match
+// this — no info means no box, full stop, rather than reserving blank space.
+const INFO_BLOCK_MIH = 220;
 
 // Some gallery documents in Sanity don't have a main_image uploaded yet,
 // so `gallery.image` comes through as undefined. Rendering <Image src={undefined}>
@@ -83,6 +104,59 @@ const ImageFrame = ({ photoSwipeSrc, children }: ImageFrameProps) =>
     <>{children}</>
   );
 
+export type GalleryImageFit = "cover" | "contain";
+
+interface GalleryImageProps {
+  src: string;
+  alt: string;
+  skeleton?: boolean;
+  imageFit: GalleryImageFit;
+}
+
+// "cover" (homepage teaser, 4-up): plain cropped fill, simplest look at
+// smaller sizes. "contain" (the dedicated /gallery page, 3-up): a blurred,
+// scaled-up copy fills the box behind the real image so a piece whose
+// aspect ratio doesn't match the card is never cropped, at the cost of
+// needing a bit more visual complexity per card — the client wants that
+// tradeoff on the full gallery page but not on the homepage teaser.
+const GalleryImage = ({ src, alt, skeleton, imageFit }: GalleryImageProps) =>
+  imageFit === "contain" ? (
+    <>
+      <img
+        aria-hidden
+        alt=""
+        src={src}
+        className={clsx(
+          "absolute inset-0 h-full w-full scale-110 object-cover opacity-60",
+          { skeleton },
+        )}
+        style={{ filter: "blur(30px)", WebkitFilter: "blur(30px)" }}
+        loading="lazy"
+      />
+      <img
+        src={src}
+        alt={alt}
+        className={clsx("relative h-full w-full object-contain", {
+          skeleton,
+        })}
+        loading="lazy"
+      />
+    </>
+  ) : (
+    <Image
+      src={src}
+      h="100%"
+      w="100%"
+      maw={520}
+      mx="auto"
+      alt={alt}
+      fit="cover"
+      radius="sm"
+      loading="lazy"
+      className={clsx({ skeleton })}
+    />
+  );
+
 export interface GalleryCardProps {
   gallery: ArtworkCardProps;
   index: number;
@@ -92,6 +166,8 @@ export interface GalleryCardProps {
   /** Current liked state; omit (along with onToggleLike) to hide the heart button. */
   liked?: boolean;
   onToggleLike?: () => void;
+  /** "cover" (default, homepage) or "contain" with a blurred backdrop (the /gallery page). */
+  imageFit?: GalleryImageFit;
 }
 
 export const GalleryCard = ({
@@ -101,6 +177,7 @@ export const GalleryCard = ({
   photoSwipeSrc,
   liked,
   onToggleLike,
+  imageFit = "cover",
 }: GalleryCardProps) => (
   <Card
     shadow="none"
@@ -109,11 +186,15 @@ export const GalleryCard = ({
     withBorder
     data-aos="fade-up"
     data-aos-delay={Math.min(index * 70, 420)}
+    // Opts out of the grid row's default stretch-to-tallest-sibling behavior
+    // so every card sits at its own natural height instead of being pulled
+    // taller (or leaving blank space) to match a neighbor.
+    style={{ alignSelf: "start" }}
   >
-    <Card.Section inheritPadding pt="lg">
+    <Card.Section inheritPadding pt="lg" style={{ height: 400 }}>
       <Box
         style={{
-          height: 400,
+          height: "100%",
           backgroundColor: "#f0f0f0",
           position: "relative",
           overflow: "hidden",
@@ -122,29 +203,11 @@ export const GalleryCard = ({
       >
         {gallery.image ? (
           <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-            {/* Blurred, scaled-up copy fills the box behind the real image so
-                a portrait/landscape piece that doesn't match the card's
-                aspect ratio never has to be cropped (fit="cover") or leave
-                bare gray letterboxing (fit="contain" alone) — same pattern
-                used for the blog post hero image. */}
-            <img
-              aria-hidden
-              alt=""
-              src={gallery.image}
-              className={clsx(
-                "absolute inset-0 h-full w-full scale-110 object-cover opacity-60",
-                { skeleton },
-              )}
-              style={{ filter: "blur(30px)", WebkitFilter: "blur(30px)" }}
-              loading="lazy"
-            />
-            <img
+            <GalleryImage
               src={gallery.image}
               alt={gallery.title}
-              className={clsx("relative h-full w-full object-contain", {
-                skeleton,
-              })}
-              loading="lazy"
+              skeleton={skeleton}
+              imageFit={imageFit}
             />
           </ImageFrame>
         ) : (
@@ -163,22 +226,31 @@ export const GalleryCard = ({
         >
           {gallery.artist}
         </Text>
+        {gallery.availability === "sold" && (
+          <Group style={{ position: "absolute", top: 10, left: 10 }}>
+            <Badge color="gray.7" variant="filled" radius="sm">
+              Sold
+            </Badge>
+          </Group>
+        )}
         {onToggleLike && (
           <LikeButton liked={Boolean(liked)} onToggle={onToggleLike} />
         )}
       </Box>
     </Card.Section>
 
-    <Stack gap="xs" mt="md">
+    <Stack gap="xs" mt="md" mih={INFO_BLOCK_MIH}>
       <Title
         order={4}
         className={clsx("font-playfair", { skeleton })}
         fz={24}
         fw={600}
+        lineClamp={2}
+        mih={64}
       >
         {gallery.title}
       </Title>
-      <Text fz={15} c="gray.6" className={clsx({ skeleton })}>
+      <Text fz={15} c="gray.6" lineClamp={2} mih={44} className={clsx({ skeleton })}>
         {gallery.description}
       </Text>
       <Text fz={14} c="gray.7" className={clsx({ skeleton })}>
@@ -201,6 +273,7 @@ export const SimpleGalleryCard = ({
   photoSwipeSrc,
   liked,
   onToggleLike,
+  imageFit = "cover",
 }: GalleryCardProps) => (
   <Card
     shadow="none"
@@ -209,8 +282,12 @@ export const SimpleGalleryCard = ({
     withBorder
     data-aos="fade-up"
     data-aos-delay={Math.min(index * 70, 420)}
+    // Same alignSelf opt-out as GalleryCard — keeps image-only cards at a
+    // fixed height instead of stretching to match a taller sibling in the
+    // row (which was making the /gallery page cards look too long).
+    style={{ alignSelf: "start" }}
   >
-    <Card.Section inheritPadding py="lg" h={450}>
+    <Card.Section inheritPadding py="lg" style={{ height: 450 }}>
       <Box
         style={{
           height: "100%",
@@ -223,23 +300,21 @@ export const SimpleGalleryCard = ({
       >
         {gallery.image ? (
           <ImageFrame photoSwipeSrc={photoSwipeSrc}>
-            <img
-              aria-hidden
-              alt=""
-              src={gallery.image}
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60"
-              style={{ filter: "blur(30px)", WebkitFilter: "blur(30px)" }}
-              loading="lazy"
-            />
-            <img
+            <GalleryImage
               src={gallery.image}
               alt={gallery.title}
-              className="relative h-full w-full object-contain"
-              loading="lazy"
+              imageFit={imageFit}
             />
           </ImageFrame>
         ) : (
           <NoImagePlaceholder />
+        )}
+        {gallery.availability === "sold" && (
+          <Group style={{ position: "absolute", top: 10, left: 10 }}>
+            <Badge color="gray.7" variant="filled" radius="sm">
+              Sold
+            </Badge>
+          </Group>
         )}
         {onToggleLike && (
           <LikeButton liked={Boolean(liked)} onToggle={onToggleLike} />

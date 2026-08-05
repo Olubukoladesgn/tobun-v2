@@ -1,11 +1,16 @@
 export enum PAGES {
   HOME = "/",
   ABOUT = "/about",
+  // Hash used to scroll to the Services teaser section on the homepage —
+  // kept separate from SERVICES_PAGE below (the dedicated page), same split
+  // FAQS/CONTACT/etc. already use for their own homepage anchors.
   SERVICES = "services",
+  SERVICES_PAGE = "/services",
   GALLERY = "/gallery",
   BLOG = "/blog",
   EVENTS = "/events",
   FAQS = "faqs",
+  FAQS_PAGE = "/faqs",
   CONTACT = "contact",
   CORE_VALUES = "core-values",
   ADS = "ads",

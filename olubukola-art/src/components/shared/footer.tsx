@@ -41,9 +41,7 @@ export function Footer() {
                   </Text>
                   <Text
                     component={Link}
-                    to={PAGES.HOME}
-                    hash={PAGES.FAQS}
-                    onClick={handleHashClick(PAGES.HOME, PAGES.FAQS)}
+                    to={PAGES.FAQS_PAGE}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -101,9 +99,7 @@ export function Footer() {
                   </Text>
                   <Text
                     component={Link}
-                    to={PAGES.HOME}
-                    hash={PAGES.SERVICES}
-                    onClick={handleHashClick(PAGES.HOME, PAGES.SERVICES)}
+                    to={PAGES.SERVICES_PAGE}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"
@@ -151,9 +147,7 @@ export function Footer() {
                   </Text>
                   <Text
                     component={Link}
-                    to={PAGES.HOME}
-                    hash={PAGES.SERVICES}
-                    onClick={handleHashClick(PAGES.HOME, PAGES.SERVICES)}
+                    to={PAGES.SERVICES_PAGE}
                     fz={14}
                     c="dimmed"
                     className="font-poppins"

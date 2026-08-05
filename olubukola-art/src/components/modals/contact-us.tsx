@@ -117,11 +117,11 @@ export function ContactModal({ opened, onClose }: ContactModalProps) {
         <Paper bg="white" radius={10} p={{ base: 18, sm: 24 }}>
           <Box component="form" onSubmit={handleSubmit}>
             <Stack gap={24}>
-              <Text className="font-playball" fz={18} lh={1.1} c="black.8">
+              {/* <Text className="font-playball" fz={18} lh={1.1} c="black.8">
                 Olubukola&apos;s
                 <br />
                 Art Gallery
-              </Text>
+              </Text> */}
               <Stack align="center" gap={4}>
                 <Title
                   order={3}

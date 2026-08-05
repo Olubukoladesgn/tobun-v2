@@ -139,17 +139,17 @@ function BlogIndex() {
           what was pushing it out too long and making the seam under the
           Nav feel off. Cropping from the top keeps the baked-in text/pill
           fully visible. */}
-      <Box style={{ aspectRatio: "1920 / 520", overflow: "hidden" }}>
-        <Image
-          src="/images/blog-hero-image.jpeg"
-          alt="Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
-          loading="eager"
-          h="100%"
-          w="100%"
-          fit="cover"
-          style={{ objectPosition: "top" }}
-        />
-      </Box>
+      {/* <Box style={{ aspectRatio: "1920 / 520", overflow: "hidden" }}> */}
+      <Image
+        src="/images/new-blog-header.jpeg"
+        alt="Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
+        loading="eager"
+        h="100%"
+        w="100%"
+        fit="cover"
+        style={{ objectPosition: "top" }}
+      />
+      {/* </Box> */}
       <Container size="full" py={{ base: 30, md: 60 }} w="100%" maw={MAX_WIDTH}>
         <VisuallyHidden>
           <Text component="h1">All Blog Posts</Text>

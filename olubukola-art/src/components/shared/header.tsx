@@ -20,12 +20,12 @@ export function Header() {
   const navItems: { label: string; to: string; hash?: string }[] = [
     { label: "Home", to: PAGES.HOME },
     { label: "About Us", to: PAGES.ABOUT },
-    { label: "Services", to: PAGES.HOME, hash: PAGES.SERVICES },
+    { label: "Services", to: PAGES.SERVICES_PAGE },
     { label: "Gallery", to: PAGES.GALLERY },
     // { label: "Blog", to: PAGES.HOME, hash: PAGES.BLOG },
     { label: "Blog", to: "/blog" },
     { label: "Events", to: PAGES.EVENTS },
-    { label: "FAQs", to: PAGES.HOME, hash: PAGES.FAQS },
+    { label: "FAQs", to: PAGES.FAQS_PAGE },
   ];
   const [opened, setOpened] = useState(false);
   const [contactOpened, setContactOpened] = useState(false);

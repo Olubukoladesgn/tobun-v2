@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Box, Container, Image, SimpleGrid, Stack, Tabs, Text } from "@mantine/core";
+import {
+  Box,
+  Container,
+  Image,
+  SimpleGrid,
+  Stack,
+  Tabs,
+  Text,
+} from "@mantine/core";
 import { SectionTabs } from "@/components/shared/section-tabs";
 import { MAX_WIDTH } from "@/utils/constants";
 import { SectionTitle } from "@/components/section-title";
@@ -20,7 +28,11 @@ import PhotoSwipeLightbox from "photoswipe/lightbox";
 import "photoswipe/style.css";
 import { optimizeImageUrl } from "@/utils/sanity";
 import { useLikedArtworks } from "@/utils/use-liked-artworks";
-import { GalleryCard, SimpleGalleryCard, isAvailable } from "@/components/gallery-card";
+import {
+  GalleryCard,
+  SimpleGalleryCard,
+  hasCompleteInfo,
+} from "@/components/gallery-card";
 
 // Grid thumbnails render at up to 520px wide (see maw={520} below) — request
 // a resized image instead of shipping the full-resolution original. The
@@ -29,12 +41,12 @@ const GRID_THUMB_WIDTH = 700;
 const LIGHTBOX_WIDTH = 1600;
 
 const transformGalleryApi = (
-  gallery: AllGalleriesQueryResult[0]
+  gallery: AllGalleriesQueryResult[0],
 ): ArtworkCardProps => {
   return {
     id: gallery._id,
     title: gallery.title,
-    description: gallery.excerpt || "---",
+    description: gallery.excerpt || "",
     artist: "Olubukola's Art",
     image: optimizeImageUrl(gallery.main_image?.url, {
       width: GRID_THUMB_WIDTH,
@@ -76,7 +88,7 @@ function GalleryPage() {
   const isPlaceholderData = isGalleriesPlaceholder || isAlbumsPlaceholder;
 
   const selectedAlbum = albums?.find(
-    (album: AlbumsWithCountQueryResult[0]) => album.slug === activeTab
+    (album: AlbumsWithCountQueryResult[0]) => album.slug === activeTab,
   );
 
   // Use appropriate infinite query based on active tab
@@ -141,7 +153,7 @@ function GalleryPage() {
           loadMore();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     observer.observe(loadMoreRef.current);
@@ -151,9 +163,13 @@ function GalleryPage() {
 
   return (
     <Stack gap={0} flex={1}>
-      <Image src='/images/gallery-hero.webp' alt='Gallery Hero' loading='eager' />
+      <Image
+        src="/images/gallery-hero.webp"
+        alt="Gallery Hero"
+        loading="eager"
+      />
       <Container
-        size='full'
+        size="full"
         py={{ base: 30, md: 60 }}
         w={"100%"}
         maw={MAX_WIDTH}
@@ -161,8 +177,8 @@ function GalleryPage() {
       >
         <Stack gap={0} mb={20}>
           <SectionTitle
-            subtitle='OUR CREATIVE MEMORY'
-            title='Welcome To Our Gallery'
+            subtitle="OUR CREATIVE MEMORY"
+            title="Welcome To Our Gallery"
             skeleton={isPlaceholderData}
           />
         </Stack>
@@ -170,26 +186,26 @@ function GalleryPage() {
         <SectionTabs
           value={activeTab}
           onChange={(value) => setActiveTab(value || "all")}
-          defaultValue='all'
+          defaultValue="all"
           tabs={tabs}
           skeleton={isPlaceholderData}
           mih={400}
         >
-          <Tabs.Panel value={activeTab} pt='xl' className='w-full'>
+          <Tabs.Panel value={activeTab} pt="xl" className="w-full">
             {allArtworks.length === 0 && !isPlaceholderData ? (
-              <Text c='dimmed' ta='center' py={60}>
+              <Text c="dimmed" ta="center" py={60}>
                 {isAllTab
                   ? "No artwork yet — check back soon."
                   : "No artwork in this category yet."}
               </Text>
             ) : (
               <SimpleGrid
-                id='gallery-grid'
+                id="gallery-grid"
                 cols={{ base: 1, sm: 2, lg: 3 }}
-                spacing='lg'
+                spacing="lg"
               >
                 {allArtworks.map((artwork, idx) =>
-                  isAvailable(artwork) ? (
+                  hasCompleteInfo(artwork) ? (
                     <GalleryCard
                       key={artwork.id}
                       gallery={artwork}
@@ -198,6 +214,7 @@ function GalleryPage() {
                       photoSwipeSrc={artwork.fullImage || artwork.image}
                       liked={isLiked(artwork.id)}
                       onToggleLike={() => toggleLike(artwork.id)}
+                      imageFit="contain"
                     />
                   ) : (
                     <SimpleGalleryCard
@@ -208,23 +225,21 @@ function GalleryPage() {
                       photoSwipeSrc={artwork.fullImage || artwork.image}
                       liked={isLiked(artwork.id)}
                       onToggleLike={() => toggleLike(artwork.id)}
+                      imageFit="contain"
                     />
-                  )
+                  ),
                 )}
               </SimpleGrid>
             )}
 
             {/* Infinite scroll trigger */}
             {hasNextPage && (
-              <Box
-                ref={loadMoreRef}
-                className='flex justify-center py-8'
-              >
-                <Box className='text-center'>
+              <Box ref={loadMoreRef} className="flex justify-center py-8">
+                <Box className="text-center">
                   {isFetchingNextPage ? (
-                    <Box className='animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto' />
+                    <Box className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto" />
                   ) : (
-                    <p className='text-gray-500'>Loading more...</p>
+                    <p className="text-gray-500">Loading more...</p>
                   )}
                 </Box>
               </Box>

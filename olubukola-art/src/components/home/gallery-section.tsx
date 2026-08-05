@@ -19,6 +19,7 @@ import {
   GalleryCard,
   SimpleGalleryCard,
   isAvailable,
+  hasCompleteInfo,
 } from "@/components/gallery-card";
 
 import type { ArtworkCardProps } from "@/types";
@@ -35,7 +36,7 @@ const transformGalleryApi = (
   return {
     id: gallery._id,
     title: gallery.title,
-    description: gallery.excerpt || "---",
+    description: gallery.excerpt || "",
     artist: "Olubukola's Art",
     image: optimizeImageUrl(gallery.main_image?.url, {
       width: CARD_IMAGE_WIDTH,
@@ -135,14 +136,14 @@ export function GallerySection() {
       >
         <Tabs.Panel value={activeTab} pt="xl">
           <SimpleGrid
-            cols={{ base: 1, sm: 2, md: 3, lg: 3 }}
+            cols={{ base: 1, sm: 2, md: 3, lg: 4 }}
             spacing={{
               base: 10,
               md: 15,
             }}
           >
             {getFilteredGalleries(activeTab).map((gallery, idx) =>
-              isAvailable(gallery) ? (
+              hasCompleteInfo(gallery) ? (
                 <GalleryCard
                   key={gallery.id}
                   gallery={gallery}

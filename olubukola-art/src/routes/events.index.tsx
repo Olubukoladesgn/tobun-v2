@@ -155,7 +155,12 @@ function EventsIndex() {
 
   return (
     <Stack gap={0} flex={1}>
-      <Image src="/svgs/blog-hero.svg" alt="Events Hero" loading="eager" />
+      {/* <Image src="/svgs/blog-hero.svg" alt="Events Hero" loading="eager" /> */}
+      <Image
+        src="/images/new-event-header.jpeg"
+        alt="Events Hero"
+        loading="eager"
+      />
 
       <Container size="full" py={{ base: 30, md: 60 }} w="100%" maw={MAX_WIDTH}>
         <VisuallyHidden>
