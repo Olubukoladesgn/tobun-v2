@@ -157,7 +157,8 @@ function EventsIndex() {
     <Stack gap={0} flex={1}>
       {/* <Image src="/svgs/blog-hero.svg" alt="Events Hero" loading="eager" /> */}
       <Image
-        src="/images/new-event-header.jpeg"
+        // src="/images/new-event-header.jpeg"
+        src="/images/latest-event.jpeg"
         alt="Events Hero"
         loading="eager"
       />

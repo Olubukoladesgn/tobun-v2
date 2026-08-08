@@ -141,7 +141,8 @@ function BlogIndex() {
           fully visible. */}
       {/* <Box style={{ aspectRatio: "1920 / 520", overflow: "hidden" }}> */}
       <Image
-        src="/images/new-blog-header.jpeg"
+        // src="/images/new-blog-header.jpeg"
+        src="/images/latest-blog.jpeg"
         alt="Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
         loading="eager"
         h="100%"

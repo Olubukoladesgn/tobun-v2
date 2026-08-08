@@ -164,7 +164,8 @@ function GalleryPage() {
   return (
     <Stack gap={0} flex={1}>
       <Image
-        src="/images/gallery-hero.webp"
+        // src="/images/gallery-hero.webp"
+        src="/images/latest-gallery.jpeg"
         alt="Gallery Hero"
         loading="eager"
       />

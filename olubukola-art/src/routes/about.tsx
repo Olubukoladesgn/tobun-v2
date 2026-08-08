@@ -29,7 +29,8 @@ function AboutPage() {
   return (
     <Stack gap={0}>
       <Image
-        src="/svgs/about-us-hero-fixed.svg"
+        // src="/svgs/about-us-hero-fixed.svg"
+        src="/images/latest-about-us.jpeg"
         alt="About Hero"
         loading="eager"
       />

@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Box, Container, Image, Stack, Text, VisuallyHidden } from "@mantine/core";
+import {
+  Box,
+  Container,
+  Image,
+  Stack,
+  Text,
+  VisuallyHidden,
+} from "@mantine/core";
 import { useState } from "react";
 
 import { SectionTitle } from "@/components/section-title";
@@ -27,7 +34,12 @@ function ServicesPage() {
 
   return (
     <Stack gap={0} flex={1}>
-      <Image src="/svgs/blog-hero.svg" alt="Services Hero" loading="eager" />
+      <Image
+        // src="/svgs/blog-hero.svg"
+        src="/images/latest-services.jpeg"
+        alt="Services Hero"
+        loading="eager"
+      />
 
       <Container size="full" py={{ base: 30, md: 60 }} w="100%" maw={MAX_WIDTH}>
         <VisuallyHidden>

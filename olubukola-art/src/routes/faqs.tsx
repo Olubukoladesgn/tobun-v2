@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Accordion, Container, Image, Stack, Text, VisuallyHidden } from "@mantine/core";
+import {
+  Accordion,
+  Container,
+  Image,
+  Stack,
+  Text,
+  VisuallyHidden,
+} from "@mantine/core";
 import clsx from "clsx";
 
 import { SectionTitle } from "@/components/section-title";
@@ -37,7 +44,12 @@ function FaqsPage() {
 
   return (
     <Stack gap={0} flex={1}>
-      <Image src="/svgs/blog-hero.svg" alt="FAQ Hero" loading="eager" />
+      <Image
+        // src="/svgs/blog-hero.svg"
+        src="/images/latest-faq.jpeg"
+        alt="FAQ Hero"
+        loading="eager"
+      />
 
       <Container size="full" py={{ base: 30, md: 60 }} w="100%" maw={MAX_WIDTH}>
         <VisuallyHidden>
