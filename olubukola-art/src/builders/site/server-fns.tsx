@@ -6,6 +6,8 @@ import {
   companyApi,
   advertsApi,
   statsApi,
+  pageHeroApi,
+  contactApi,
 } from "./api";
 
 // Service server functions
@@ -63,5 +65,19 @@ export const getAdvertsSection = createServerFn({ method: "GET" }).handler(
 export const getStatsSection = createServerFn({ method: "GET" }).handler(
   async () => {
     return await statsApi.getStatsSection();
+  }
+);
+
+// Page hero server functions
+export const getAllPageHeroes = createServerFn({ method: "GET" }).handler(
+  async () => {
+    return await pageHeroApi.getAllPageHeroes();
+  }
+);
+
+// Contact info server function
+export const getContactInfo = createServerFn({ method: "GET" }).handler(
+  async () => {
+    return await contactApi.getContactInfo();
   }
 );

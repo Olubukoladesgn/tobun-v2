@@ -14,7 +14,7 @@ import { ServiceCard } from "@/components/service-card";
 import { MAX_WIDTH } from "@/utils/constants";
 import { BookingServiceModal } from "@/components/modals/booking-service";
 import { MakeEnquiryModal } from "@/components/modals/make-enquiry";
-import { useServices } from "@/builders";
+import { useServices, usePageHero } from "@/builders";
 import type { AllServicesQueryResult } from "@/builders/sanity.types";
 
 export const Route = createFileRoute("/services")({
@@ -31,13 +31,18 @@ function ServicesPage() {
 
   const { data, isPlaceholderData } = useServices();
   const services = data ?? [];
+  // Hero image now comes from Sanity (Page Hero → "Services").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("services");
 
   return (
     <Stack gap={0} flex={1}>
       <Image
         // src="/svgs/blog-hero.svg"
-        src="/images/latest-services.jpeg"
-        alt="Services Hero"
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-services.jpeg"
+        src={heroImageUrl || "/images/latest-services.jpeg"}
+        alt={heroAlt || "Services Hero"}
         loading="eager"
       />
 

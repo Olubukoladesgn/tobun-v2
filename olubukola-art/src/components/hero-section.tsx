@@ -9,7 +9,11 @@ import {
 } from "@mantine/core";
 import clsx from "clsx";
 import { MAX_WIDTH } from "@/utils/constants";
-import { useServices, useStatsSection } from "@/builders/site/hooks";
+import {
+  useServices,
+  useStatsSection,
+  usePageHero,
+} from "@/builders/site/hooks";
 import { PAGES } from "@/utils/enums";
 import { Link } from "@tanstack/react-router";
 import { optimizeImageUrl } from "@/utils/sanity";
@@ -24,6 +28,9 @@ export function HeroSection() {
   const { data: statsData } = useStatsSection();
   const stats = statsData?.stats ?? [];
   const handleHashClick = useHashNavClick();
+  // Background image now comes from Sanity (Page Hero → "Home"), uploaded
+  // any time from the Studio instead of shipping a file in /public.
+  const { imageUrl: heroBgUrl } = usePageHero("home");
 
   const categories = (services ?? [])
     .map((service) => ({
@@ -44,7 +51,10 @@ export function HeroSection() {
     <Box
       className="relative min-h-[830px] bg-cover bg-center bg-no-repeat flex flex-col justify-center"
       style={{
-        backgroundImage: "url(/images/hero-bg.jpg)",
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // backgroundImage: "url(/images/hero-bg.jpg)",
+        backgroundImage: `url(${heroBgUrl || "/images/hero-bg.jpg"})`,
         backgroundAttachment: "fixed",
       }}
     >

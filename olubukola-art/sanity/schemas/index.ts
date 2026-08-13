@@ -11,6 +11,8 @@ import event from './site/event'
 import faq from './site/faq'
 import testimonial from './site/testimonial'
 import service from './site/service'
+import pageHero from './site/page-hero'
+import contactInfo from './site/contact-info'
 
 export const schemas = [
   // Blog
@@ -31,4 +33,6 @@ export const schemas = [
   testimonial,
   faq,
   service,
+  pageHero,
+  contactInfo,
 ]

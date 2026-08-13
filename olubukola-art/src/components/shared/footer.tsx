@@ -1,12 +1,35 @@
 import { Container, Group, Stack, Text, Divider } from "@mantine/core";
-import { IconBrandTiktok, IconBrandYoutube } from "@tabler/icons-react";
+import {
+  IconBrandTiktok,
+  IconBrandYoutube,
+  IconBrandWhatsapp,
+} from "@tabler/icons-react";
 import { MAX_WIDTH } from "@/utils/constants";
 import { Link } from "@tanstack/react-router";
+// SOCIAL_MEDIA is kept only as a fallback below (and for reference) — the
+// footer's actual email/phone/WhatsApp/locations/YouTube/TikTok now come
+// from Sanity (Site → Contact Info) via useContactInfo(), so they can be
+// updated any time without a deploy.
 import { PAGES, SOCIAL_MEDIA } from "@/utils/enums";
 import { useHashNavClick } from "@/hooks/use-hash-nav-click";
+import { useContactInfo } from "@/builders/site/hooks";
 
 export function Footer() {
   const handleHashClick = useHashNavClick();
+  const { data: contact } = useContactInfo();
+
+  const email = contact?.email || SOCIAL_MEDIA.EMAIL;
+  const phone = contact?.phone || SOCIAL_MEDIA.PHONE;
+  const whatsapp = contact?.whatsapp || SOCIAL_MEDIA.WHATSAPP;
+  const locations =
+    contact?.locations?.length
+      ? contact.locations
+      : ["Lagos", "Abuja", "Porthacourt"];
+  const youtube = contact?.youtube || SOCIAL_MEDIA.YOUTUBE;
+  const tiktok = contact?.tiktok || SOCIAL_MEDIA.TIKTOK;
+  // wa.me needs digits only (no "+", spaces, or dashes).
+  const whatsappHref = `https://wa.me/${String(whatsapp).replace(/\D/g, "")}`;
+
   return (
     <footer className="sm:sticky bottom-0 mt-auto">
       <div className="bg-white text-black border-t border-gray-200">
@@ -171,6 +194,7 @@ export function Footer() {
                   Contact us
                 </Text>
                 <Stack gap={7}>
+                  {/* Original hardcoded values, kept for reference:
                   <Text
                     component="a"
                     href={`mailto:${SOCIAL_MEDIA.EMAIL}`}
@@ -194,17 +218,70 @@ export function Footer() {
                   <Text fz={14} c="dimmed" className="font-poppins">
                     Lagos, Abuja, Porthacourt
                   </Text>
+                  */}
+                  <Text
+                    component="a"
+                    href={`mailto:${email}`}
+                    target="_blank"
+                    fz={14}
+                    c="dimmed"
+                    className="font-poppins hover:text-purple-600 transition-colors"
+                  >
+                    {email}
+                  </Text>
+                  <Text
+                    component="a"
+                    href={`tel:${phone}`}
+                    target="_blank"
+                    fz={14}
+                    c="dimmed"
+                    className="font-poppins hover:text-purple-600 transition-colors"
+                  >
+                    {phone}
+                  </Text>
+                  <Text
+                    component="a"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    fz={14}
+                    c="dimmed"
+                    className="font-poppins hover:text-purple-600 transition-colors"
+                  >
+                    WhatsApp: {phone === whatsapp ? phone : whatsapp}
+                  </Text>
+                  <Text fz={14} c="dimmed" className="font-poppins">
+                    {locations.join(", ")}
+                  </Text>
                 </Stack>
               </Stack>
             </div>
 
             {/* Social icons top-right (matches screenshot vibe) */}
             <Stack gap={10} align="flex-end">
+              {/* Original hardcoded links, kept for reference:
               <Group gap="md">
                 <a href={SOCIAL_MEDIA.YOUTUBE} target="_blank">
                   <IconBrandYoutube size={20} />
                 </a>
                 <a href={SOCIAL_MEDIA.TIKTOK} target="_blank">
+                  <IconBrandTiktok size={20} />
+                </a>
+              </Group>
+              */}
+              <Group gap="md">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Chat on WhatsApp"
+                >
+                  <IconBrandWhatsapp size={20} />
+                </a>
+                <a href={youtube} target="_blank" rel="noreferrer">
+                  <IconBrandYoutube size={20} />
+                </a>
+                <a href={tiktok} target="_blank" rel="noreferrer">
                   <IconBrandTiktok size={20} />
                 </a>
               </Group>

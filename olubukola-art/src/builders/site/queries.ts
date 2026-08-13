@@ -126,3 +126,29 @@ export const statsSectionQuery =
     []
   )
 }`);
+
+// One document per page (page_hero.page: "home" | "about" | "services" |
+// "gallery" | "blog" | "events" | "faqs") — the hero image shown at the top
+// of that page, editable from Studio any time.
+export const pageHeroesQuery = defineQuery(`*[_type == "page_hero"] {
+  _id,
+  _type,
+  "page": coalesce(page, ""),
+  image {
+    "url": coalesce(asset->url, null),
+    "alt": coalesce(alt, "")
+  }
+}`);
+
+export const contactInfoQuery =
+  defineQuery(`*[_type == "contact_info" && enabled == true][0] {
+  _id,
+  _type,
+  "enabled": coalesce(enabled, true),
+  "email": coalesce(email, ""),
+  "phone": coalesce(phone, ""),
+  "whatsapp": coalesce(whatsapp, ""),
+  "locations": coalesce(locations, []),
+  "youtube": coalesce(youtube, ""),
+  "tiktok": coalesce(tiktok, "")
+}`);

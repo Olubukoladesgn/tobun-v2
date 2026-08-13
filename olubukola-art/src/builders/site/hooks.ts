@@ -9,6 +9,8 @@ import {
   getAllCompanies,
   getAdvertsSection,
   getStatsSection,
+  getAllPageHeroes,
+  getContactInfo,
 } from "./server-fns";
 import {
   services,
@@ -18,6 +20,8 @@ import {
   featuredServices,
   featuredFaqs,
   statsSection,
+  pageHeroes,
+  contactInfo,
 } from "./placeholder";
 
 export const useServices = () => {
@@ -93,5 +97,40 @@ export const useStatsSection = () => {
     queryKey: ["stats-section"],
     queryFn: getStatsSection,
     placeholderData: statsSection,
+  });
+};
+
+// Page hero hooks — one Sanity doc per page (page_hero.page). Fetches every
+// page_hero doc once and caches it; usePageHero() below picks the one for a
+// given page so each route only needs a one-line call.
+export const usePageHeroes = () => {
+  return useQuery({
+    queryKey: ["page-heroes"],
+    queryFn: getAllPageHeroes,
+    placeholderData: pageHeroes,
+  });
+};
+
+// Convenience wrapper for a single page's hero image. Returns `imageUrl:
+// null` (not the raw Sanity response) whenever nothing has been uploaded
+// yet for that page, so callers can just do `src={imageUrl || "/images/..."}`.
+export const usePageHero = (page: string) => {
+  const { data, isPlaceholderData } = usePageHeroes();
+  const hero = data?.find((item: any) => item.page === page);
+
+  return {
+    imageUrl: hero?.image?.url ?? null,
+    alt: hero?.image?.alt || undefined,
+    isLoading: isPlaceholderData,
+  };
+};
+
+// Contact info hook — powers the footer's email/phone/WhatsApp/locations/
+// YouTube/TikTok, previously hardcoded via SOCIAL_MEDIA in utils/enums.ts.
+export const useContactInfo = () => {
+  return useQuery({
+    queryKey: ["contact-info"],
+    queryFn: getContactInfo,
+    placeholderData: contactInfo,
   });
 };

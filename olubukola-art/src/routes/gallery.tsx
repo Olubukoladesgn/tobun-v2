@@ -16,6 +16,7 @@ import {
   useCategoriesWithCount,
   useGalleriesInfinite,
   useGalleriesByAlbumInfinite,
+  usePageHero,
 } from "@/builders";
 import type {
   AllGalleriesQueryResult,
@@ -79,6 +80,8 @@ function GalleryPage() {
     useGalleries();
   const { data: albums, isPlaceholderData: isAlbumsPlaceholder } =
     useCategoriesWithCount();
+  // Hero image now comes from Sanity (Page Hero → "Gallery").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("gallery");
   const [activeTab, setActiveTab] = useState("all");
   const { isLiked, toggleLike } = useLikedArtworks();
 
@@ -165,8 +168,11 @@ function GalleryPage() {
     <Stack gap={0} flex={1}>
       <Image
         // src="/images/gallery-hero.webp"
-        src="/images/latest-gallery.jpeg"
-        alt="Gallery Hero"
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-gallery.jpeg"
+        src={heroImageUrl || "/images/latest-gallery.jpeg"}
+        alt={heroAlt || "Gallery Hero"}
         loading="eager"
       />
       <Container

@@ -18,6 +18,7 @@ import {
   usePostsInfinite,
   usePostsByRangeInfinite,
 } from "@/builders/blog/hooks";
+import { usePageHero } from "@/builders/site/hooks";
 import { optimizeImageUrl } from "@/utils/sanity";
 import type { AllPostsQueryResult } from "@/builders/sanity.types";
 import type { BlogPostProps } from "@/types";
@@ -56,6 +57,8 @@ function BlogIndex() {
     for (let y = currentYear; y >= EARLIEST_YEAR; y--) list.push(y);
     return list;
   }, []);
+  // Hero image now comes from Sanity (Page Hero → "Blog").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("blog");
 
   const tabs = useMemo(
     () => [
@@ -142,8 +145,14 @@ function BlogIndex() {
       {/* <Box style={{ aspectRatio: "1920 / 520", overflow: "hidden" }}> */}
       <Image
         // src="/images/new-blog-header.jpeg"
-        src="/images/latest-blog.jpeg"
-        alt="Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-blog.jpeg"
+        src={heroImageUrl || "/images/latest-blog.jpeg"}
+        alt={
+          heroAlt ||
+          "Blog and Event — stay updated with recent creative projects, studio notes, exhibition dates, and upcoming live events."
+        }
         loading="eager"
         h="100%"
         w="100%"

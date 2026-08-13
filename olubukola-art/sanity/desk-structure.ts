@@ -5,6 +5,7 @@ import {
   CommentIcon,
   HelpCircleIcon,
   ImageIcon,
+  EnvelopeIcon,
   TagIcon,
   UserIcon,
   UsersIcon,
@@ -25,6 +26,8 @@ const GROUPED_TYPES = [
   'service',
   'adverts_section',
   'stats_section',
+  'page_hero',
+  'contact_info',
   // 'services_section',
 ]
 
@@ -83,6 +86,14 @@ export const deskStructure = (S: StructureBuilder) =>
               //   .title('Services Section')
               //   .icon(EarthGlobeIcon)
               //   .child(S.document().schemaType('services_section').documentId('services_section')),
+              S.listItem()
+                .title('Page Heroes')
+                .icon(ImageIcon)
+                .child(S.documentTypeList('page_hero').title('Page Heroes')),
+              S.listItem()
+                .title('Contact Info')
+                .icon(EnvelopeIcon)
+                .child(S.documentTypeList('contact_info').title('Contact Info')),
               S.listItem()
                 .title('Services')
                 .icon(TagIcon)

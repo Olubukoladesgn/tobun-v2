@@ -11,7 +11,7 @@ import clsx from "clsx";
 
 import { SectionTitle } from "@/components/section-title";
 import { MAX_WIDTH } from "@/utils/constants";
-import { useFaqs } from "@/builders";
+import { useFaqs, usePageHero } from "@/builders";
 import type { AllFaqsQueryResult } from "@/builders/sanity.types";
 import type { FAQItemProps } from "@/types";
 
@@ -41,13 +41,18 @@ export const Route = createFileRoute("/faqs")({
 function FaqsPage() {
   const { data: faqs, isPlaceholderData } = useFaqs();
   const transformedFaqs: FAQItemProps[] = faqs?.map(transformFaqApi) || [];
+  // Hero image now comes from Sanity (Page Hero → "FAQs").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("faqs");
 
   return (
     <Stack gap={0} flex={1}>
       <Image
         // src="/svgs/blog-hero.svg"
-        src="/images/latest-faq.jpeg"
-        alt="FAQ Hero"
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-faq.jpeg"
+        src={heroImageUrl || "/images/latest-faq.jpeg"}
+        alt={heroAlt || "FAQ Hero"}
         loading="eager"
       />
 

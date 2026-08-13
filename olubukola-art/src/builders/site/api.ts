@@ -18,6 +18,8 @@ import {
   featuredFaqsQuery,
   advertsSectionQuery,
   statsSectionQuery,
+  pageHeroesQuery,
+  contactInfoQuery,
 } from "./queries";
 
 export const serviceApi = {
@@ -116,6 +118,28 @@ export const companyApi = {
     } catch (error) {
       console.error("Error fetching companies:", error);
       throw new Error("Failed to fetch companies");
+    }
+  },
+};
+
+export const pageHeroApi = {
+  async getAllPageHeroes(): Promise<any> {
+    try {
+      return await sanityClient.fetch(pageHeroesQuery);
+    } catch (error) {
+      console.error("Error fetching page heroes:", error);
+      throw new Error("Failed to fetch page heroes");
+    }
+  },
+};
+
+export const contactApi = {
+  async getContactInfo(): Promise<any> {
+    try {
+      return await sanityClient.fetch(contactInfoQuery);
+    } catch (error) {
+      console.error("Error fetching contact info:", error);
+      throw new Error("Failed to fetch contact info");
     }
   },
 };

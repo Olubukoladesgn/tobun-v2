@@ -16,7 +16,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { MAX_WIDTH } from "@/utils/constants";
 import clsx from "clsx";
 import { PAGES } from "@/utils/enums";
-import { useStatsSection } from "@/builders/site/hooks";
+import { useStatsSection, usePageHero } from "@/builders/site/hooks";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -25,13 +25,18 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   const { data: statsData } = useStatsSection();
   const stats = statsData?.stats ?? [];
+  // Hero image now comes from Sanity (Page Hero → "About").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("about");
 
   return (
     <Stack gap={0}>
       <Image
         // src="/svgs/about-us-hero-fixed.svg"
-        src="/images/latest-about-us.jpeg"
-        alt="About Hero"
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-about-us.jpeg"
+        src={heroImageUrl || "/images/latest-about-us.jpeg"}
+        alt={heroAlt || "About Hero"}
         loading="eager"
       />
       <Container size="full" maw={MAX_WIDTH} py={{ base: 30, md: 60 }}>

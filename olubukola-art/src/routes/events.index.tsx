@@ -16,6 +16,7 @@ import { SectionTabs } from "@/components/shared/section-tabs";
 import { EventCard, EventCardSkeleton } from "@/components/events/event-card";
 import { MAX_WIDTH } from "@/utils/constants";
 import { useEventsInfinite } from "@/builders/events/hooks";
+import { usePageHero } from "@/builders/site/hooks";
 import { optimizeImageUrl } from "@/utils/sanity";
 import type { EventQueryResult } from "@/builders/events/api";
 import type { EventCardProps } from "@/types";
@@ -49,6 +50,8 @@ export const Route = createFileRoute("/events/")({
 
 function EventsIndex() {
   const currentYear = new Date().getFullYear();
+  // Hero image now comes from Sanity (Page Hero → "Events").
+  const { imageUrl: heroImageUrl, alt: heroAlt } = usePageHero("events");
 
   const [temporal, setTemporal] = useState<Temporal>("upcoming");
 
@@ -158,8 +161,11 @@ function EventsIndex() {
       {/* <Image src="/svgs/blog-hero.svg" alt="Events Hero" loading="eager" /> */}
       <Image
         // src="/images/new-event-header.jpeg"
-        src="/images/latest-event.jpeg"
-        alt="Events Hero"
+        // Original public-folder image — kept as a fallback for when no
+        // hero image has been uploaded in Sanity yet.
+        // src="/images/latest-event.jpeg"
+        src={heroImageUrl || "/images/latest-event.jpeg"}
+        alt={heroAlt || "Events Hero"}
         loading="eager"
       />
 

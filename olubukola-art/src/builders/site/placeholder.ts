@@ -245,3 +245,25 @@ export const statsSection = {
     { value: "10+", label: "Global" },
   ],
 };
+
+// Placeholder page heroes — left empty on purpose. Each page component
+// falls back to its original /images/... file (kept commented in place)
+// whenever no matching Sanity page_hero doc exists yet, so there's nothing
+// to fake here while the query is loading.
+export const pageHeroes: any[] = [];
+
+// Placeholder contact info (shown until Sanity loads or if no Sanity
+// contact_info document has been published yet) — mirrors the values that
+// used to live in src/utils/enums.ts (SOCIAL_MEDIA) and the footer's
+// hardcoded location list.
+export const contactInfo = {
+  _id: "contact-info-placeholder",
+  _type: "contact_info",
+  enabled: true,
+  email: "olubukolaart@gmail.com",
+  phone: "+2349061678333",
+  whatsapp: "2348158148813",
+  locations: ["Lagos", "Abuja", "Porthacourt"],
+  youtube: "https://www.youtube.com/@olubukolaart",
+  tiktok: "https://www.tiktok.com/@olubukola.art",
+};
