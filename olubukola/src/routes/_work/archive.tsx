@@ -5,7 +5,7 @@ import { ROUTES } from '@/config/routes'
 
 import { ProjectCard } from '@/components/project-card'
 
-export const Route = createFileRoute('/_work/')({
+export const Route = createFileRoute('/_work/archive')({
   component: RouteComponent,
 })
 

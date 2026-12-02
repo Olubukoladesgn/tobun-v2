@@ -12,11 +12,11 @@ export function ScrollToTop() {
         {(transitionStyles) => (
           <button
             onClick={() => scrollTo({ y: 0 })}
-            className="bg-black p-3 md:p-4 rounded-full hover:bg-gray-800 transition-colors shadow-lg"
+            className="rounded-full border-2 border-[#5fb34a] bg-black/40 p-3 text-[#5fb34a] backdrop-blur-sm transition-colors hover:bg-[#5fb34a]/20 md:p-4"
             style={{ ...transitionStyles }}
             aria-label="Scroll to top"
           >
-            <ArrowUp size={24} className="md:size-7.5 text-white" />
+            <ArrowUp size={24} className="md:size-7.5" />
           </button>
         )}
       </Transition>

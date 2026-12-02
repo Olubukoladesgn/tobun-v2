@@ -43,11 +43,7 @@ export const SKILLS = [
     'Visual Design',
     'Problem Solving',
   ],
-  [
-    'Interaction Design',
-    'Design System',
-    'Accessibility Design',
-  ],
+  ['Interaction Design', 'Design System', 'Accessibility Design'],
   [
     'Communication',
     'Collaboration',

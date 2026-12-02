@@ -1,7 +1,7 @@
 import { Link, useMatchRoute } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { ProjectTypeToggle } from './project-type-toggle'
-import type { FileRoutesByFullPath } from '@/routeTree.gen'
+import type { FileRoutesByTo } from '@/routeTree.gen'
 import { FONTS } from '@/config/constants'
 
 interface HeroSectionProps {
@@ -11,10 +11,11 @@ interface HeroSectionProps {
   wavyUnderline?: boolean
 }
 
-const routes: Array<keyof FileRoutesByFullPath> = [
+const routes: Array<keyof FileRoutesByTo> = [
   '/',
   '/mobile-apps',
   '/websites',
+  '/archive',
 ]
 
 export function HeroSection({

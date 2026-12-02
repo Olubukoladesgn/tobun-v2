@@ -4,22 +4,17 @@ import {
   Outlet,
   Scripts,
   createRootRouteWithContext,
-  useLocation,
 } from '@tanstack/react-router'
 // import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 // import { TanStackDevtools } from '@tanstack/react-devtools'
 import { MantineProvider } from '@mantine/core'
-import { useWindowScroll } from '@mantine/hooks'
-import { useEffect } from 'react'
 import { NuqsAdapter } from 'nuqs/adapters/tanstack-router'
 
 // import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
-import AOS from 'aos'
 import appCss from '../styles.css?url'
 import type { QueryClient } from '@tanstack/react-query'
 import { ScrollToTop } from '@/components/scroll-to-top'
 
-import 'aos/dist/aos.css'
 import '@mantine/core/styles.css'
 import '@mantine/carousel/styles.css'
 
@@ -54,24 +49,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootComponent() {
-  const location = useLocation()
-  const [_, scrollTo] = useWindowScroll()
-
-  useEffect(() => {
-    // Initialize AOS
-    AOS.init({
-      duration: 800,
-      easing: 'ease-in-out',
-      once: true,
-      offset: 100,
-    })
-  }, [])
-
-  useEffect(() => {
-    // Scroll to top smoothly on route change
-    scrollTo({ y: 0 })
-  }, [location.pathname])
-
+  // Scroll position on navigation is handled by the router
+  // (scrollRestoration + defaultHashScrollIntoView in router.tsx)
   return (
     <>
       <NuqsAdapter>

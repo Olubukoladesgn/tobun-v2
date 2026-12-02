@@ -3,6 +3,15 @@
  */
 export const ROUTES = {
   HOME: '/',
+  WORK: '/work',
+  CERTIFICATES: '/certificates',
+  ARTISTRY: '/artistry',
+  LATHEEVAH: '/work/latheevah',
+  NUMI: '/work/numi',
+  LITTLE_LUMINARIES_CASE: '/work/little-luminaries',
+
+  // Previous (white) portfolio, kept reachable under /archive
+  ARCHIVE: '/archive',
   PROFILE: '/profile',
   MOBILE_APPS: '/mobile-apps',
   WEBSITES: '/websites',

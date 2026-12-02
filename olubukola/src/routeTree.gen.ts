@@ -10,8 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as CertificatesRouteImport } from './routes/certificates'
+import { Route as ArtistryRouteImport } from './routes/artistry'
 import { Route as WorkRouteImport } from './routes/_work'
-import { Route as WorkIndexRouteImport } from './routes/_work/index'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkIndexRouteImport } from './routes/work/index'
+import { Route as WorkNumiRouteImport } from './routes/work/numi'
+import { Route as WorkLittleLuminariesRouteImport } from './routes/work/little-luminaries'
+import { Route as WorkLatheevahRouteImport } from './routes/work/latheevah'
+import { Route as WorkArchiveRouteImport } from './routes/_work/archive'
 import { Route as WorkWebsitesIndexRouteImport } from './routes/_work/websites/index'
 import { Route as WorkMobileAppsIndexRouteImport } from './routes/_work/mobile-apps/index'
 import { Route as WorkGraphicDesignsIndexRouteImport } from './routes/_work/graphic-designs/index'
@@ -28,13 +35,48 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificatesRoute = CertificatesRouteImport.update({
+  id: '/certificates',
+  path: '/certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtistryRoute = ArtistryRouteImport.update({
+  id: '/artistry',
+  path: '/artistry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkRoute = WorkRouteImport.update({
   id: '/_work',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkIndexRoute = WorkIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkNumiRoute = WorkNumiRouteImport.update({
+  id: '/work/numi',
+  path: '/work/numi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLittleLuminariesRoute = WorkLittleLuminariesRouteImport.update({
+  id: '/work/little-luminaries',
+  path: '/work/little-luminaries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLatheevahRoute = WorkLatheevahRouteImport.update({
+  id: '/work/latheevah',
+  path: '/work/latheevah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkArchiveRoute = WorkArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
   getParentRoute: () => WorkRoute,
 } as any)
 const WorkWebsitesIndexRoute = WorkWebsitesIndexRouteImport.update({
@@ -95,8 +137,15 @@ const WorkGraphicDesignsAtmCardRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof WorkIndexRoute
+  '/': typeof IndexRoute
+  '/artistry': typeof ArtistryRoute
+  '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
+  '/archive': typeof WorkArchiveRoute
+  '/work/latheevah': typeof WorkLatheevahRoute
+  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
+  '/work/numi': typeof WorkNumiRoute
+  '/work/': typeof WorkIndexRoute
   '/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
   '/mobile-apps/laurienla-cake': typeof WorkMobileAppsLaurienlaCakeRoute
@@ -109,8 +158,15 @@ export interface FileRoutesByFullPath {
   '/websites/': typeof WorkWebsitesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/artistry': typeof ArtistryRoute
+  '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
-  '/': typeof WorkIndexRoute
+  '/archive': typeof WorkArchiveRoute
+  '/work/latheevah': typeof WorkLatheevahRoute
+  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
+  '/work/numi': typeof WorkNumiRoute
+  '/work': typeof WorkIndexRoute
   '/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
   '/mobile-apps/laurienla-cake': typeof WorkMobileAppsLaurienlaCakeRoute
@@ -124,9 +180,16 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_work': typeof WorkRouteWithChildren
+  '/artistry': typeof ArtistryRoute
+  '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
-  '/_work/': typeof WorkIndexRoute
+  '/_work/archive': typeof WorkArchiveRoute
+  '/work/latheevah': typeof WorkLatheevahRoute
+  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
+  '/work/numi': typeof WorkNumiRoute
+  '/work/': typeof WorkIndexRoute
   '/_work/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/_work/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
   '/_work/mobile-apps/laurienla-cake': typeof WorkMobileAppsLaurienlaCakeRoute
@@ -142,7 +205,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/artistry'
+    | '/certificates'
     | '/profile'
+    | '/archive'
+    | '/work/latheevah'
+    | '/work/little-luminaries'
+    | '/work/numi'
+    | '/work/'
     | '/graphic-designs/atm-card'
     | '/graphic-designs/illustration'
     | '/mobile-apps/laurienla-cake'
@@ -155,8 +225,15 @@ export interface FileRouteTypes {
     | '/websites/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/profile'
     | '/'
+    | '/artistry'
+    | '/certificates'
+    | '/profile'
+    | '/archive'
+    | '/work/latheevah'
+    | '/work/little-luminaries'
+    | '/work/numi'
+    | '/work'
     | '/graphic-designs/atm-card'
     | '/graphic-designs/illustration'
     | '/mobile-apps/laurienla-cake'
@@ -169,9 +246,16 @@ export interface FileRouteTypes {
     | '/websites'
   id:
     | '__root__'
+    | '/'
     | '/_work'
+    | '/artistry'
+    | '/certificates'
     | '/profile'
-    | '/_work/'
+    | '/_work/archive'
+    | '/work/latheevah'
+    | '/work/little-luminaries'
+    | '/work/numi'
+    | '/work/'
     | '/_work/graphic-designs/atm-card'
     | '/_work/graphic-designs/illustration'
     | '/_work/mobile-apps/laurienla-cake'
@@ -185,8 +269,15 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   WorkRoute: typeof WorkRouteWithChildren
+  ArtistryRoute: typeof ArtistryRoute
+  CertificatesRoute: typeof CertificatesRoute
   ProfileRoute: typeof ProfileRoute
+  WorkLatheevahRoute: typeof WorkLatheevahRoute
+  WorkLittleLuminariesRoute: typeof WorkLittleLuminariesRoute
+  WorkNumiRoute: typeof WorkNumiRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -198,6 +289,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificates': {
+      id: '/certificates'
+      path: '/certificates'
+      fullPath: '/certificates'
+      preLoaderRoute: typeof CertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artistry': {
+      id: '/artistry'
+      path: '/artistry'
+      fullPath: '/artistry'
+      preLoaderRoute: typeof ArtistryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_work': {
       id: '/_work'
       path: ''
@@ -205,11 +310,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_work/': {
-      id: '/_work/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
       preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/numi': {
+      id: '/work/numi'
+      path: '/work/numi'
+      fullPath: '/work/numi'
+      preLoaderRoute: typeof WorkNumiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/little-luminaries': {
+      id: '/work/little-luminaries'
+      path: '/work/little-luminaries'
+      fullPath: '/work/little-luminaries'
+      preLoaderRoute: typeof WorkLittleLuminariesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/latheevah': {
+      id: '/work/latheevah'
+      path: '/work/latheevah'
+      fullPath: '/work/latheevah'
+      preLoaderRoute: typeof WorkLatheevahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_work/archive': {
+      id: '/_work/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof WorkArchiveRouteImport
       parentRoute: typeof WorkRoute
     }
     '/_work/websites/': {
@@ -286,7 +426,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface WorkRouteChildren {
-  WorkIndexRoute: typeof WorkIndexRoute
+  WorkArchiveRoute: typeof WorkArchiveRoute
   WorkGraphicDesignsAtmCardRoute: typeof WorkGraphicDesignsAtmCardRoute
   WorkGraphicDesignsIllustrationRoute: typeof WorkGraphicDesignsIllustrationRoute
   WorkMobileAppsLaurienlaCakeRoute: typeof WorkMobileAppsLaurienlaCakeRoute
@@ -300,7 +440,7 @@ interface WorkRouteChildren {
 }
 
 const WorkRouteChildren: WorkRouteChildren = {
-  WorkIndexRoute: WorkIndexRoute,
+  WorkArchiveRoute: WorkArchiveRoute,
   WorkGraphicDesignsAtmCardRoute: WorkGraphicDesignsAtmCardRoute,
   WorkGraphicDesignsIllustrationRoute: WorkGraphicDesignsIllustrationRoute,
   WorkMobileAppsLaurienlaCakeRoute: WorkMobileAppsLaurienlaCakeRoute,
@@ -316,8 +456,15 @@ const WorkRouteChildren: WorkRouteChildren = {
 const WorkRouteWithChildren = WorkRoute._addFileChildren(WorkRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   WorkRoute: WorkRouteWithChildren,
+  ArtistryRoute: ArtistryRoute,
+  CertificatesRoute: CertificatesRoute,
   ProfileRoute: ProfileRoute,
+  WorkLatheevahRoute: WorkLatheevahRoute,
+  WorkLittleLuminariesRoute: WorkLittleLuminariesRoute,
+  WorkNumiRoute: WorkNumiRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
