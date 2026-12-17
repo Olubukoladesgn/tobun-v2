@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "16x16 24x24 32x32 48x48 64x64",
       "type": "image/x-icon"
     },
     {
@@ -28,7 +28,7 @@
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "theme_color": "#0769e0",
-  "background_color": "#ffffff",
+  "theme_color": "#0a0a0f",
+  "background_color": "#0a0a0f",
   "categories": ["portfolio", "design", "business"]
 }
