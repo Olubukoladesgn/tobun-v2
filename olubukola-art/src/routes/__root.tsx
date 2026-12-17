@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Analytics } from "@vercel/analytics/react";
 import type { QueryClient } from "@tanstack/react-query";
 
 import {
@@ -39,12 +40,34 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
+      { name: "theme-color", content: "#000000" },
       ...seo({
         title: "Olubukola Art",
         description: `Olubukola Art is a art portfolio website.`,
       }),
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "/favicon-32x32.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
+        href: "/favicon-16x16.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        sizes: "180x180",
+        href: "/apple-touch-icon.png",
+      },
+      { rel: "manifest", href: "/site.webmanifest" },
+    ],
   }),
   errorComponent: (props) => {
     return (
@@ -106,6 +129,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           {/* <TanStackRouterDevtools position='bottom-right' /> */}
           {/* <ReactQueryDevtools buttonPosition='bottom-left' /> */}
         </MantineProvider>
+        <Analytics />
         <Scripts />
       </body>
     </html>
