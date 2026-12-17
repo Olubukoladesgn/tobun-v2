@@ -212,10 +212,13 @@ async function sendEmailWithMailjet({
 }: SendEmailWithMailjetProps) {
   const mailjetPkg = await import("node-mailjet");
   const Client = mailjetPkg.default.Client;
-  const mailjet = Client.apiConnect(
-    "08a7b606d1373b362ae68c08137ce9bd", // API Key
-    "6f21ab094fe3d246da411a17f93bb2fe", // API Secret
-  );
+  // Set in Vercel → Project → Settings → Environment Variables (never commit them)
+  const apiKey = process.env.MAILJET_API_KEY;
+  const apiSecret = process.env.MAILJET_API_SECRET;
+  if (!apiKey || !apiSecret) {
+    throw new Error("MAILJET_API_KEY / MAILJET_API_SECRET are not set");
+  }
+  const mailjet = Client.apiConnect(apiKey, apiSecret);
 
   const request = mailjet.post("send", { version: "v3.1" }).request({
     Messages: [
