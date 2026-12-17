@@ -9,14 +9,11 @@ import { contactSchema } from '@/lib/contact-schema'
 /**
  * Contact form → Mailjet → Olubukola's inbox.
  *
- * Uses the same Mailjet account as the olubukola-art site. The credentials are
- * written into the handler below (deliberately, at the client's request: the
- * Vercel/Mailjet accounts aren't ours to configure). Because they live inside
- * `.handler()`, TanStack Start strips them from the browser bundle; never move
- * them to module level or into a file the client imports.
- *
- * Optional overrides, if env vars ever become available:
- *   MAILJET_API_KEY, MAILJET_API_SECRET, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL
+ * Environment variables (Vercel → Project → Settings → Environment Variables,
+ * or .env locally; never commit real values):
+ *   MAILJET_API_KEY, MAILJET_API_SECRET   required
+ *   CONTACT_TO_EMAIL                       inbox (default Tobunolubukola@gmail.com)
+ *   CONTACT_FROM_EMAIL                     sender verified in Mailjet (default noreply@olubukola.com)
  */
 
 const MIN_FILL_TIME_MS = 3000
@@ -75,13 +72,16 @@ export const sendContactMessage = createServerFn({ method: 'POST' })
       return { ok: true }
     }
 
-    // Server-only. Same Mailjet account as olubukola-art.
-    const apiKey =
-      process.env.MAILJET_API_KEY || '08a7b606d1373b362ae68c08137ce9bd'
-    const apiSecret =
-      process.env.MAILJET_API_SECRET || '6f21ab094fe3d246da411a17f93bb2fe'
+    // Set in Vercel → Project → Settings → Environment Variables
+    const apiKey = process.env.MAILJET_API_KEY
+    const apiSecret = process.env.MAILJET_API_SECRET
     const to = process.env.CONTACT_TO_EMAIL || 'Tobunolubukola@gmail.com'
     const from = process.env.CONTACT_FROM_EMAIL || 'noreply@olubukola.com'
+
+    if (!apiKey || !apiSecret) {
+      console.error('[contact] MAILJET_API_KEY / MAILJET_API_SECRET not set')
+      return { ok: false, error: 'not-configured' }
+    }
 
     const { text, html } = renderEmail(data)
 

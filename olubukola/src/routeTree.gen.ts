@@ -15,9 +15,7 @@ import { Route as ArtistryRouteImport } from './routes/artistry'
 import { Route as WorkRouteImport } from './routes/_work'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
-import { Route as WorkNumiRouteImport } from './routes/work/numi'
-import { Route as WorkLittleLuminariesRouteImport } from './routes/work/little-luminaries'
-import { Route as WorkLatheevahRouteImport } from './routes/work/latheevah'
+import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 import { Route as WorkArchiveRouteImport } from './routes/_work/archive'
 import { Route as WorkWebsitesIndexRouteImport } from './routes/_work/websites/index'
 import { Route as WorkMobileAppsIndexRouteImport } from './routes/_work/mobile-apps/index'
@@ -59,19 +57,9 @@ const WorkIndexRoute = WorkIndexRouteImport.update({
   path: '/work/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkNumiRoute = WorkNumiRouteImport.update({
-  id: '/work/numi',
-  path: '/work/numi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkLittleLuminariesRoute = WorkLittleLuminariesRouteImport.update({
-  id: '/work/little-luminaries',
-  path: '/work/little-luminaries',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkLatheevahRoute = WorkLatheevahRouteImport.update({
-  id: '/work/latheevah',
-  path: '/work/latheevah',
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkArchiveRoute = WorkArchiveRouteImport.update({
@@ -142,9 +130,7 @@ export interface FileRoutesByFullPath {
   '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
   '/archive': typeof WorkArchiveRoute
-  '/work/latheevah': typeof WorkLatheevahRoute
-  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
-  '/work/numi': typeof WorkNumiRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
   '/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
@@ -163,9 +149,7 @@ export interface FileRoutesByTo {
   '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
   '/archive': typeof WorkArchiveRoute
-  '/work/latheevah': typeof WorkLatheevahRoute
-  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
-  '/work/numi': typeof WorkNumiRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
   '/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
@@ -186,9 +170,7 @@ export interface FileRoutesById {
   '/certificates': typeof CertificatesRoute
   '/profile': typeof ProfileRoute
   '/_work/archive': typeof WorkArchiveRoute
-  '/work/latheevah': typeof WorkLatheevahRoute
-  '/work/little-luminaries': typeof WorkLittleLuminariesRoute
-  '/work/numi': typeof WorkNumiRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
   '/_work/graphic-designs/atm-card': typeof WorkGraphicDesignsAtmCardRoute
   '/_work/graphic-designs/illustration': typeof WorkGraphicDesignsIllustrationRoute
@@ -209,9 +191,7 @@ export interface FileRouteTypes {
     | '/certificates'
     | '/profile'
     | '/archive'
-    | '/work/latheevah'
-    | '/work/little-luminaries'
-    | '/work/numi'
+    | '/work/$slug'
     | '/work/'
     | '/graphic-designs/atm-card'
     | '/graphic-designs/illustration'
@@ -230,9 +210,7 @@ export interface FileRouteTypes {
     | '/certificates'
     | '/profile'
     | '/archive'
-    | '/work/latheevah'
-    | '/work/little-luminaries'
-    | '/work/numi'
+    | '/work/$slug'
     | '/work'
     | '/graphic-designs/atm-card'
     | '/graphic-designs/illustration'
@@ -252,9 +230,7 @@ export interface FileRouteTypes {
     | '/certificates'
     | '/profile'
     | '/_work/archive'
-    | '/work/latheevah'
-    | '/work/little-luminaries'
-    | '/work/numi'
+    | '/work/$slug'
     | '/work/'
     | '/_work/graphic-designs/atm-card'
     | '/_work/graphic-designs/illustration'
@@ -274,9 +250,7 @@ export interface RootRouteChildren {
   ArtistryRoute: typeof ArtistryRoute
   CertificatesRoute: typeof CertificatesRoute
   ProfileRoute: typeof ProfileRoute
-  WorkLatheevahRoute: typeof WorkLatheevahRoute
-  WorkLittleLuminariesRoute: typeof WorkLittleLuminariesRoute
-  WorkNumiRoute: typeof WorkNumiRoute
+  WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -324,25 +298,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work/numi': {
-      id: '/work/numi'
-      path: '/work/numi'
-      fullPath: '/work/numi'
-      preLoaderRoute: typeof WorkNumiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/little-luminaries': {
-      id: '/work/little-luminaries'
-      path: '/work/little-luminaries'
-      fullPath: '/work/little-luminaries'
-      preLoaderRoute: typeof WorkLittleLuminariesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/latheevah': {
-      id: '/work/latheevah'
-      path: '/work/latheevah'
-      fullPath: '/work/latheevah'
-      preLoaderRoute: typeof WorkLatheevahRouteImport
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_work/archive': {
@@ -461,9 +421,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArtistryRoute: ArtistryRoute,
   CertificatesRoute: CertificatesRoute,
   ProfileRoute: ProfileRoute,
-  WorkLatheevahRoute: WorkLatheevahRoute,
-  WorkLittleLuminariesRoute: WorkLittleLuminariesRoute,
-  WorkNumiRoute: WorkNumiRoute,
+  WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport

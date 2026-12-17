@@ -1,51 +1,74 @@
-import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Instagram, Linkedin, Mail, Star } from 'lucide-react'
-import { Accent, Container, FramedImage, SectionHeading } from './primitives'
+import {
+  ArrowUpRight,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageSquareQuote,
+  Star,
+} from 'lucide-react'
+import { AccentText, SmartImage } from '../content/rich'
+import { ProjectLink } from '../content/project-link'
+import { Container, SectionHeading } from './primitives'
 import type {
-  SelectedWork,
+  HomePage,
+  ProjectSummary,
+  SectionHeading as SectionHeadingData,
   Testimonial,
   TestimonialSource,
-} from '@/config/site'
-import {
-  CONTACT,
-  FLOWS,
-  PRACTICES,
-  SELECTED_WORKS,
-  TESTIMONIALS,
-} from '@/config/site'
+} from '@/content/types'
 import { Reveal, stagger } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/contact/contact-button'
 
 const cardShell =
   'rounded-[28px] border border-panel-border bg-panel-deep p-5 sm:p-7 lg:p-8'
 
+/** Section heading from CMS data (title supports *accent*) */
+function Heading({
+  data,
+  className,
+}: {
+  data: SectionHeadingData
+  className?: string
+}) {
+  return (
+    <SectionHeading
+      eyebrow={data.eyebrow}
+      title={<AccentText text={data.title} />}
+      intro={data.intro}
+      className={className}
+    />
+  )
+}
+
 /* ---------- Selected Works ---------- */
 
-function WorkCard({ work }: { work: SelectedWork }) {
+function WorkCard({ project }: { project: ProjectSummary }) {
+  const { card } = project
   return (
-    <Link
-      to={work.to}
+    <ProjectLink
+      href={project.href}
       className={`group hover-lift flex h-full flex-col ${cardShell} hover:border-accent`}
     >
       <div
         className="relative aspect-[651/304] overflow-hidden rounded-2xl"
-        style={{ backgroundColor: work.frameColor }}
+        style={{ backgroundColor: card.frameColor }}
       >
-        <FramedImage
-          src={work.image}
-          alt={`${work.title} preview`}
+        <SmartImage
+          img={card.image}
+          sizes="(min-width: 768px) 520px, 90vw"
+          loading="lazy"
           className="absolute top-[15.8%] left-[7.7%] h-[70.7%] w-[84.6%] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-col pt-5">
         <p className="text-xs font-semibold tracking-wider text-accent md:text-sm">
-          {work.category}
+          {card.category}
         </p>
         <h3 className="mt-3 text-xl font-medium text-white md:text-2xl">
-          {work.title}
+          {card.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-[#d4d4d8]">
-          {work.description}
+          {card.description}
         </p>
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-tint">
           Explore project case study
@@ -56,27 +79,27 @@ function WorkCard({ work }: { work: SelectedWork }) {
           />
         </span>
       </div>
-    </Link>
+    </ProjectLink>
   )
 }
 
-export function SelectedWorksSection({ id }: { id?: string }) {
+export function SelectedWorksSection({
+  id,
+  heading,
+  projects,
+}: {
+  id?: string
+  heading: SectionHeadingData
+  projects: Array<ProjectSummary>
+}) {
   return (
     <section id={id} className="scroll-mt-24 bg-ink py-16 md:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="A selection of my current practice"
-          title={
-            <>
-              Selected <Accent>Works</Accent>
-            </>
-          }
-          intro="Each Project below defines my progress, from research to final hand-off"
-        />
+        <Heading data={heading} />
         <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-2">
-          {SELECTED_WORKS.map((work, i) => (
-            <Reveal key={work.to} delay={stagger(i % 2, 120)}>
-              <WorkCard work={work} />
+          {projects.map((project, i) => (
+            <Reveal key={project.slug} delay={stagger(i % 2, 120)}>
+              <WorkCard project={project} />
             </Reveal>
           ))}
         </div>
@@ -87,22 +110,18 @@ export function SelectedWorksSection({ id }: { id?: string }) {
 
 /* ---------- Creative Practice & expertise ---------- */
 
-export function PracticeSection() {
+export function PracticeSection({
+  practice,
+}: {
+  practice: HomePage['practice']
+}) {
   return (
     <section className="bg-night py-16 md:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="How we work"
-          title={
-            <>
-              Creative Practice & <Accent>expertise</Accent>
-            </>
-          }
-          intro="My disciplines is connected by curiosity, thoughtful problem-solving and a commitment to meaningful outcomes"
-        />
+        <Heading data={practice.heading} />
         <div className="mt-10 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-3">
-          {PRACTICES.map((p, i) => (
-            <Reveal key={p.title} delay={stagger(i, 110)}>
+          {practice.items.map((p, i) => (
+            <Reveal key={p._key ?? p.title} delay={stagger(i, 110)}>
               <article className="hover-lift flex h-full flex-col rounded-3xl bg-panel p-7">
                 <p className="text-xs font-semibold tracking-wider text-accent md:text-sm">
                   {p.label}
@@ -138,44 +157,40 @@ function SocialLink({ href, label }: { href: string; label: string }) {
   )
 }
 
-export function AboutSection() {
+export function AboutSection({ about }: { about: HomePage['about'] }) {
+  const { card } = about
   return (
     <section id="about" className="scroll-mt-24 bg-ink py-16 md:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="A little about me"
-          title={
-            <>
-              Curious by nature
-              <br />
-              <Accent>Creative by practice</Accent>
-            </>
-          }
-          intro="Design knowledge should be accessible. I enjoy using my social platforms to share ideas, practical lessons and learning opportunities with a growing creative community"
-        />
+        <Heading data={about.heading} />
         <div className="mt-10 grid grid-cols-1 items-start gap-10 md:mt-14 lg:grid-cols-2 lg:gap-14">
           <Reveal variant="left">
             <article id="socials" className={`scroll-mt-24 ${cardShell}`}>
               <div className="relative aspect-[651/304] overflow-hidden rounded-2xl bg-panel">
-                <FramedImage
-                  src="/images/home/sharing-what-i-know.png"
-                  alt="Olubukola sharing design lessons"
+                <SmartImage
+                  img={card.image}
+                  sizes="(min-width: 1024px) 560px, 90vw"
+                  loading="lazy"
                   className="absolute inset-0 size-full object-cover"
                 />
               </div>
               <p className="mt-6 text-xs font-semibold tracking-wider text-accent md:text-sm">
-                LEARN ,CONNECT & GROW
+                {card.label}
               </p>
               <h3 className="mt-3 text-xl font-medium md:text-2xl">
-                Sharing what I Know
+                {card.title}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-white/80">
-                Follow my work, creative process, new projects, artwork and
-                learning resources on my social platform
+                {card.body}
               </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-                <SocialLink href={CONTACT.TIKTOK} label="Visit my TIKTOK" />
-                <SocialLink href={CONTACT.DRIBBBLE} label="Visit my DRIBBBLE" />
+                {card.links.map((link) => (
+                  <SocialLink
+                    key={link._key ?? link.url}
+                    href={link.url}
+                    label={link.label}
+                  />
+                ))}
               </div>
             </article>
           </Reveal>
@@ -185,21 +200,11 @@ export function AboutSection() {
             delay={120}
             className="flex flex-col gap-4 text-base leading-relaxed text-white/85 md:text-lg lg:pt-10"
           >
-            <p>
-              I’m a multidisciplinary creative working across UI/UX design,
-              branding, visual art and creative entrepreneurship. I enjoy
-              exploring how ideas can become clear, useful and memorable
-              experiences through digital interface, brand identity or an
-              artwork
-            </p>
-            <p>
-              My approach combines curiosity, attention to detail and a belief
-              that good design should connect with people while serving a clear
-              purpose
-            </p>
-            <p>Aside work, I enjoy reading, swimming and cooking.</p>
+            {about.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
             <div className="mt-4">
-              <ContactButton>Get in touch</ContactButton>
+              <ContactButton>{about.buttonLabel}</ContactButton>
             </div>
           </Reveal>
         </div>
@@ -210,7 +215,7 @@ export function AboutSection() {
 
 /* ---------- Flows ---------- */
 
-export function FlowsSection() {
+export function FlowsSection({ flows }: { flows: HomePage['flows'] }) {
   return (
     <section className="bg-flow py-16 md:py-24">
       <Container>
@@ -219,14 +224,18 @@ export function FlowsSection() {
           className="rounded-[28px] bg-black px-6 py-10 md:p-12"
         >
           <div className="flex flex-col gap-4 font-medium">
-            <p className="text-sm tracking-wide text-white/70">Work stages</p>
-            <h2 className="text-display">Flows</h2>
+            <p className="text-sm tracking-wide text-white/70">
+              {flows.eyebrow}
+            </p>
+            <h2 className="text-display">
+              <AccentText text={flows.title} />
+            </h2>
           </div>
           <ol className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 md:mt-12 lg:grid-cols-4 lg:gap-8">
-            {FLOWS.map((step, i) => (
+            {flows.steps.map((step, i) => (
               <Reveal
                 as="li"
-                key={step.title}
+                key={step._key ?? step.title}
                 delay={250 + stagger(i, 120)}
                 className="flex flex-col gap-4 md:gap-6"
               >
@@ -259,6 +268,7 @@ const SOURCE_META: Record<
   gmail: { label: 'Gmail', Icon: Mail },
   linkedin: { label: 'LinkedIn', Icon: Linkedin },
   instagram: { label: 'Instagram', Icon: Instagram },
+  other: { label: 'Review', Icon: MessageSquareQuote },
 }
 
 function Stars({
@@ -281,7 +291,7 @@ function Stars({
           key={i}
           size={size}
           aria-hidden
-          className={i < count ? on : 'text-star/40'}
+          className={i < Math.round(count) ? on : 'text-star/40'}
         />
       ))}
     </div>
@@ -289,7 +299,10 @@ function Stars({
 }
 
 function TestimonialCard({ t }: { t: Testimonial }) {
-  const { label, Icon } = SOURCE_META[t.source]
+  // Sanity may hold a source this list doesn't know yet
+  const { label, Icon } = Object.hasOwn(SOURCE_META, t.source)
+    ? SOURCE_META[t.source]
+    : SOURCE_META.other
   const badge = (
     <>
       <span className={t.href ? 'underline' : undefined}>{label}</span>
@@ -336,23 +349,20 @@ function TestimonialCard({ t }: { t: Testimonial }) {
   )
 }
 
-export function TestimonialsSection() {
+export function TestimonialsSection({
+  heading,
+  testimonials,
+}: {
+  heading: SectionHeadingData
+  testimonials: Array<Testimonial>
+}) {
   return (
     <section className="bg-night py-16 md:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="What people are saying"
-          title={
-            <>
-              Trusted by <Accent>Teams & Clients</Accent>
-            </>
-          }
-          intro="I work to satisfy each of my client, regardless of their request."
-          className="[&_h2]:max-w-md"
-        />
+        <Heading data={heading} className="[&_h2]:max-w-md" />
         <div className="mt-10 grid grid-cols-1 gap-5 md:mt-14 lg:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={stagger(i, 110)}>
+          {testimonials.map((t, i) => (
+            <Reveal key={`${t.name}-${i}`} delay={stagger(i, 110)}>
               <TestimonialCard t={t} />
             </Reveal>
           ))}

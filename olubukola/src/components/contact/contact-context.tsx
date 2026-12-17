@@ -15,7 +15,13 @@ interface ContactContextValue {
 const ContactContext = createContext<ContactContextValue | null>(null)
 
 /** Holds the single contact modal; any button inside can open it */
-export function ContactProvider({ children }: { children: ReactNode }) {
+export function ContactProvider({
+  email,
+  children,
+}: {
+  email: string
+  children: ReactNode
+}) {
   const [opened, setOpened] = useState(false)
   const open = useCallback(() => setOpened(true), [])
   const value = useMemo(() => ({ open }), [open])
@@ -23,7 +29,11 @@ export function ContactProvider({ children }: { children: ReactNode }) {
   return (
     <ContactContext.Provider value={value}>
       {children}
-      <ContactModal opened={opened} onClose={() => setOpened(false)} />
+      <ContactModal
+        contactEmail={email}
+        opened={opened}
+        onClose={() => setOpened(false)}
+      />
     </ContactContext.Provider>
   )
 }

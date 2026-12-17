@@ -1,9 +1,8 @@
-import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Reveal, enterDelay, stagger } from '../motion/reveal'
+import { ProjectLink } from '../content/project-link'
 import { HeroGlow } from './site-layout'
 import { Accent, Container } from './primitives'
-import type { AppPath } from './primitives'
 import type { ReactNode } from 'react'
 
 /** Dark hero at the top of each case study: title, tagline, bullet tags */
@@ -76,8 +75,12 @@ export function CaseHeading({
 }) {
   return (
     <Reveal as="h2" className={`text-display font-medium ${className}`}>
-      {title}
-      <br />
+      {title && (
+        <>
+          {title}
+          <br />
+        </>
+      )}
       <Reveal as="span" variant="right" delay={150} className="inline-block">
         <Accent>{accent}</Accent>
       </Reveal>
@@ -152,16 +155,18 @@ export function ProcessCards({
 
 interface NavTarget {
   label: string
-  to: AppPath
+  href: string
 }
 
 /** Thin bar at the end of a case study with previous / next links */
 export function CaseFooterNav({
   prev,
   next,
+  navTitle,
 }: {
   prev?: NavTarget
   next?: NavTarget
+  navTitle: string
 }) {
   return (
     <nav
@@ -175,23 +180,23 @@ export function CaseFooterNav({
         >
           TOR
         </span>
-        Welcome to- Tobun Olubukola portfolio
+        {navTitle}
       </span>
       {prev && (
-        <Link
-          to={prev.to}
+        <ProjectLink
+          href={prev.href}
           className="inline-flex items-center gap-1 font-medium hover:text-accent"
         >
           Previous: {prev.label} <ArrowLeft size={16} aria-hidden />
-        </Link>
+        </ProjectLink>
       )}
       {next && (
-        <Link
-          to={next.to}
+        <ProjectLink
+          href={next.href}
           className="ml-auto inline-flex items-center gap-1 font-medium hover:text-accent"
         >
           Next: {next.label} <ArrowRight size={16} aria-hidden />
-        </Link>
+        </ProjectLink>
       )}
     </nav>
   )

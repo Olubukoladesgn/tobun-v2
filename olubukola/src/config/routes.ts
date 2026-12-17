@@ -6,9 +6,6 @@ export const ROUTES = {
   WORK: '/work',
   CERTIFICATES: '/certificates',
   ARTISTRY: '/artistry',
-  LATHEEVAH: '/work/latheevah',
-  NUMI: '/work/numi',
-  LITTLE_LUMINARIES_CASE: '/work/little-luminaries',
 
   // Previous (white) portfolio, kept reachable under /archive
   ARCHIVE: '/archive',

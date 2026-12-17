@@ -5,6 +5,7 @@ export default [
   {
     ignores: [
       'eslint.config.js',
+      'sanity/**',
       'src/routeTree.gen.ts',
       '.output/**',
       '.tanstack/**',

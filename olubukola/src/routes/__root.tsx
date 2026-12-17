@@ -11,9 +11,11 @@ import { MantineProvider } from '@mantine/core'
 import { NuqsAdapter } from 'nuqs/adapters/tanstack-router'
 
 // import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
+import { Analytics } from '@vercel/analytics/react'
 import appCss from '../styles.css?url'
 import type { QueryClient } from '@tanstack/react-query'
 import { ScrollToTop } from '@/components/scroll-to-top'
+import { settingsQueryOptions } from '@/content/api'
 
 import '@mantine/core/styles.css'
 import '@mantine/carousel/styles.css'
@@ -23,7 +25,10 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-  head: () => ({
+  // Site settings (nav, CTA, footer, SEO) are needed on every page
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(settingsQueryOptions),
+  head: ({ loaderData }) => ({
     meta: [
       {
         charSet: 'utf-8',
@@ -33,8 +38,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Olubukola Tobun Portfolio',
+        title: loaderData?.siteTitle ?? 'Olubukola Tobun Portfolio',
       },
+      ...(loaderData?.seoDescription
+        ? [{ name: 'description', content: loaderData.seoDescription }]
+        : []),
     ],
     links: [
       {
@@ -81,6 +89,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             TanStackQueryDevtools,
           ]}
         /> */}
+        <Analytics />
         <Scripts />
       </body>
     </html>

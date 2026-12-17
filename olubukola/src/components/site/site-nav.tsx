@@ -7,7 +7,7 @@ import { Container } from './primitives'
 import { NAV_LINKS } from '@/config/site'
 import { ROUTES } from '@/config/routes'
 
-export function SiteNav() {
+export function SiteNav({ navTitle }: { navTitle: string }) {
   const [opened, { open, close }] = useDisclosure(false)
   const contact = useContact()
 
@@ -36,9 +36,9 @@ export function SiteNav() {
             TOR
           </span>
           <span className="hidden text-sm font-medium sm:inline md:text-base">
-            Welcome to- Tobun Olubukola portfolio
+            {navTitle}
           </span>
-          <span className="sr-only sm:hidden">Tobun Olubukola portfolio</span>
+          <span className="sr-only sm:hidden">{navTitle}</span>
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">

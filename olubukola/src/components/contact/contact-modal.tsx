@@ -5,7 +5,6 @@ import type { FormEvent, ReactNode } from 'react'
 import type { ContactResult } from '@/lib/contact-schema'
 import { MESSAGE_MAX, SERVICES, contactSchema } from '@/lib/contact-schema'
 import { sendContactMessage } from '@/server/contact'
-import { CONTACT } from '@/config/site'
 
 type Service = (typeof SERVICES)[number]
 type FieldErrors = Partial<Record<'name' | 'email' | 'message', string>>
@@ -53,9 +52,11 @@ function Field({
 }
 
 export function ContactModal({
+  contactEmail,
   opened,
   onClose,
 }: {
+  contactEmail: string
   opened: boolean
   onClose: () => void
 }) {
@@ -337,8 +338,11 @@ export function ContactModal({
                     ? 'Couldn’t reach the server. Check your connection and try again'
                     : 'Something went wrong sending your message'}
                   , or email me directly at{' '}
-                  <a href={CONTACT.MAILTO} className="font-semibold underline">
-                    {CONTACT.EMAIL}
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="font-semibold underline"
+                  >
+                    {contactEmail}
                   </a>
                   .
                 </div>
@@ -348,10 +352,10 @@ export function ContactModal({
                 <p className="text-center text-xs text-white/50 sm:text-left">
                   Prefer email?{' '}
                   <a
-                    href={CONTACT.MAILTO}
+                    href={`mailto:${contactEmail}`}
                     className="text-white/80 underline-offset-4 hover:underline"
                   >
-                    {CONTACT.EMAIL}
+                    {contactEmail}
                   </a>
                 </p>
                 <button
